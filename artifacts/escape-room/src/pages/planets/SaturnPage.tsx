@@ -50,13 +50,13 @@ export default function SaturnPage() {
       </p>
 
       <div className="flex flex-col md:flex-row gap-8 w-full max-w-5xl">
-        <div className="flex-1 bg-card/60 p-6 rounded-2xl border border-border grid grid-cols-4 md:grid-cols-6 gap-2 text-sm text-center font-mono">
-          {Object.entries(morseCodeTable).map(([letter, code]) => (
-            <div key={letter} className="bg-background/50 p-2 rounded flex flex-col items-center justify-center">
-              <span className="text-primary font-bold text-lg">{letter}</span>
-              <span className="text-muted-foreground tracking-widest">{code}</span>
-            </div>
-          ))}
+        <div className="flex-1 bg-card/60 p-4 rounded-2xl border border-border flex items-center justify-center">
+          <img
+            src="/morse-code.png"
+            alt="Morse Code Reference"
+            className="w-full h-auto rounded-lg"
+            draggable={false}
+          />
         </div>
 
         <div className="flex-1 flex flex-col items-center justify-center bg-card/60 p-8 rounded-2xl border border-border">
