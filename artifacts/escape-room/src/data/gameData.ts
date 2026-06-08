@@ -29,9 +29,7 @@ export const morseCodeTable: Record<string, string> = {
 };
 
 export const saturnChallenges = [
-  { word: "HELLO", morse: ".... . .-.. .-.. ---" },
-  { word: "ROBOT", morse: ".-. --- -... --- -" },
-  { word: "SPACE", morse: "... .--. .- -.-. ." }
+  { word: "DAY ON VENUS IS LONGER THAN A YEAR ON VENUS", morse: "-.. .- -.--   --- -.   ...- . -. ..- ...   .. ...   .-.. --- -. --. . .-.   - .... .- -.   .-   -.-- . .- .-.   --- -.   ...- . -. ..- ..." }
 ];
 
 export const marsRounds = [
