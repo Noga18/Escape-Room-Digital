@@ -8,7 +8,6 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface RobotPart {
   id: string;
-  labelKey: 'robot_head' | 'robot_torso' | 'robot_left_arm' | 'robot_right_arm' | 'robot_left_leg' | 'robot_right_leg';
   image: string;
   slot: string;
   x: number;
@@ -18,22 +17,22 @@ interface RobotPart {
 }
 
 const parts: RobotPart[] = [
-  { id: 'head', labelKey: 'robot_head', image: '/robot-parts/robot_head.png', slot: 'head', x: 5, y: 0, width: 80, height: 60 },
-  { id: 'torso', labelKey: 'robot_torso', image: '/robot-parts/robot_body.png', slot: 'torso', x: 50, y: 0, width: 100, height: 70 },
-  { id: 'leftArm', labelKey: 'robot_left_arm', image: '/robot-parts/robot_left_arm.png', slot: 'leftArm', x: 0, y: 40, width: 60, height: 80 },
-  { id: 'rightArm', labelKey: 'robot_right_arm', image: '/robot-parts/robot_right_arm.png', slot: 'rightArm', x: 95, y: 40, width: 60, height: 80 },
-  { id: 'leftLeg', labelKey: 'robot_left_leg', image: '/robot-parts/robot_left_leg.png', slot: 'leftLeg', x: 5, y: 85, width: 80, height: 80 },
-  { id: 'rightLeg', labelKey: 'robot_right_leg', image: '/robot-parts/robot_right_leg.png', slot: 'rightLeg', x: 95, y: 85, width: 80, height: 80 },
+  { id: 'head', image: '/robot-parts/robot_head.png', slot: 'head', x: 5, y: 0, width: 80, height: 60 },
+  { id: 'torso', image: '/robot-parts/robot_body.png', slot: 'torso', x: 50, y: 0, width: 100, height: 70 },
+  { id: 'leftArm', image: '/robot-parts/robot_left_arm.png', slot: 'leftArm', x: 0, y: 40, width: 60, height: 80 },
+  { id: 'rightArm', image: '/robot-parts/robot_right_arm.png', slot: 'rightArm', x: 95, y: 40, width: 60, height: 80 },
+  { id: 'leftLeg', image: '/robot-parts/robot_left_leg.png', slot: 'leftLeg', x: 5, y: 85, width: 80, height: 80 },
+  { id: 'rightLeg', image: '/robot-parts/robot_right_leg.png', slot: 'rightLeg', x: 95, y: 85, width: 80, height: 80 },
 ];
 
 // 3 columns x 2 rows grid for robot assembly
 const gridSlots = [
-  { id: 'head', row: 0, col: 1, hint: '1' },
-  { id: 'torso', row: 0, col: 2, hint: '2' },
-  { id: 'leftArm', row: 0, col: 0, hint: '3' },
-  { id: 'rightArm', row: 1, col: 0, hint: '4' },
-  { id: 'leftLeg', row: 1, col: 1, hint: '5' },
-  { id: 'rightLeg', row: 1, col: 2, hint: '6' },
+  { id: 'head', row: 0, col: 1 },
+  { id: 'torso', row: 0, col: 2 },
+  { id: 'leftArm', row: 0, col: 0 },
+  { id: 'rightArm', row: 1, col: 0 },
+  { id: 'leftLeg', row: 1, col: 1 },
+  { id: 'rightLeg', row: 1, col: 2 },
 ];
 
 export default function MercuryPage() {
@@ -93,57 +92,60 @@ export default function MercuryPage() {
       </p>
 
       <div className="relative w-full max-w-2xl h-[480px] mx-auto">
-        {/* 3x2 Grid assembly area */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-48 border-2 border-dashed border-purple-400/60 rounded-2xl bg-black/20 p-3">
-          <div className="grid grid-cols-3 grid-rows-2 gap-3 w-full h-full">
-            {gridSlots.map(slot => {
-              const isFilled = placedParts.includes(slot.id);
-              const isHover = hoveredSlot === slot.id && dragging === slot.id;
-              const part = parts.find(p => p.id === slot.id);
+        {/* Assembly area — invisible grid when not complete, or shows full robot when complete */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-48">
+          {!isComplete ? (
+            <div className="grid grid-cols-3 grid-rows-2 gap-1 w-full h-full">
+              {gridSlots.map(slot => {
+                const isFilled = placedParts.includes(slot.id);
+                const isHover = hoveredSlot === slot.id && dragging === slot.id;
+                const part = parts.find(p => p.id === slot.id);
 
-              return (
-                <div
-                  key={slot.id}
-                  className={`relative rounded-xl border-2 border-dashed flex items-center justify-center transition-all overflow-hidden ${
-                    isFilled
-                      ? 'border-green-500/60 bg-green-500/10'
-                      : isHover
-                      ? 'border-primary bg-primary/20'
-                      : 'border-primary/30 bg-primary/5'
-                  }`}
-                  onDragOver={(e) => handleDragOver(e, slot.id)}
-                  onDragLeave={handleDragLeave}
-                  onDrop={(e) => handleDrop(e, slot.id)}
-                >
-                  {isFilled && part ? (
-                    <motion.img
-                      initial={{ scale: 0, rotate: -180 }}
-                      animate={{ scale: 1, rotate: 0 }}
-                      src={part.image}
-                      alt={t(part.labelKey)}
-                      className="w-full h-full object-contain p-1"
-                      draggable={false}
-                    />
-                  ) : (
-                    <span className="text-lg font-bold text-primary/30">{slot.hint}</span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+                return (
+                  <div
+                    key={slot.id}
+                    className={`relative flex items-center justify-center transition-all ${
+                      isFilled ? '' : isHover ? 'bg-primary/10' : 'bg-primary/5'
+                    }`}
+                    style={{ gridColumn: slot.col + 1, gridRow: slot.row + 1 }}
+                    onDragOver={(e) => handleDragOver(e, slot.id)}
+                    onDragLeave={handleDragLeave}
+                    onDrop={(e) => handleDrop(e, slot.id)}
+                  >
+                    {isFilled && part ? (
+                      <img
+                        src={part.image}
+                        alt=""
+                        className="w-full h-full object-contain"
+                        draggable={false}
+                      />
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <motion.img
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              src="/robot-trimmed.png"
+              alt="robot"
+              className="w-full h-full object-contain"
+            />
+          )}
         </div>
 
-        {/* Draggable parts scattered around */}
-        {availableParts.map((part) => (
+        {/* Draggable parts scattered around — no borders, no names */}
+        {!isComplete && availableParts.map((part) => (
           <motion.div
             key={part.id}
             draggable
             onDragStart={(e) => handleDragStart(e as unknown as React.DragEvent, part.id)}
             onDragEnd={() => { setDragging(null); setHoveredSlot(null); }}
-            animate={{ opacity: dragging === part.id ? 0.5 : 1, scale: 1 }}
+            animate={{ opacity: dragging === part.id ? 0.5 : 1 }}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.9, cursor: 'grabbing' }}
-            className="absolute cursor-grab z-10 rounded-lg overflow-hidden shadow-lg border-2 border-white/20 hover:border-white/50 bg-black/40"
+            className="absolute cursor-grab z-10"
             style={{
               left: `${part.x}%`,
               top: `${part.y}%`,
@@ -154,13 +156,10 @@ export default function MercuryPage() {
           >
             <img
               src={part.image}
-              alt={t(part.labelKey)}
+              alt=""
               className="w-full h-full object-contain pointer-events-none"
               draggable={false}
             />
-            <span className="absolute bottom-0 left-0 right-0 text-center text-xs font-bold text-white bg-black/50 py-0.5">
-              {t(part.labelKey)}
-            </span>
           </motion.div>
         ))}
 
