@@ -138,15 +138,11 @@ export default function MarsPage() {
           </div>
         )}
 
-        {/* Reference + Target side by side */}
-        <div className="w-full flex flex-col md:flex-row gap-4 md:gap-6">
-          {/* Reference grid */}
-          <div className="flex-1">
-            <p className="text-center text-sm text-muted-foreground mb-2 uppercase tracking-wider">
-              {t("mars_reference")}
-            </p>
+        {/* Reference grid — only during memorize phase */}
+        {phase === "memorize" && (
+          <div className="w-full">
             <div
-              className="grid gap-3 w-full"
+              className="grid gap-3 w-full max-w-2xl mx-auto"
               style={{ gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))` }}
             >
               {round.elements.map((el) => (
@@ -160,9 +156,12 @@ export default function MarsPage() {
               ))}
             </div>
           </div>
+        )}
 
-          {/* Target grid — drop slots */}
-          {phase === "play" && (
+        {/* Target grid + Options pool — only during play phase */}
+        {phase === "play" && (
+          <div className="w-full flex flex-col md:flex-row gap-4 md:gap-6">
+            {/* Target grid — drop slots */}
             <div className="flex-1">
               <p className="text-center text-sm text-muted-foreground mb-2 uppercase tracking-wider">
                 {t("mars_target")}
@@ -204,29 +203,27 @@ export default function MarsPage() {
                 ))}
               </div>
             </div>
-          )}
-        </div>
 
-        {/* Options pool */}
-        {phase === "play" && (
-          <div className="w-full">
-            <p className="text-center text-sm text-muted-foreground mb-2 uppercase tracking-wider">
-              {t("mars_pool")}
-            </p>
-            <div className="flex flex-wrap gap-3 justify-center">
-              {pool.map((el) => (
-                <div
-                  key={el.s}
-                  draggable
-                  onDragStart={() => handleDragStart(el)}
-                  onDragEnd={handleDragEnd}
-                  onClick={() => handlePoolItemClick(el)}
-                  className="cursor-grab active:cursor-grabbing bg-card border-2 border-dashed border-primary/50 hover:border-primary rounded-xl p-3 w-24 h-24 flex flex-col items-center justify-center hover:bg-primary/5 transition-colors"
-                >
-                  <span className="text-3xl font-bold">{el.s}</span>
-                  <span className="text-xs text-muted-foreground">{el.n}</span>
-                </div>
-              ))}
+            {/* Options pool */}
+            <div className="flex-1">
+              <p className="text-center text-sm text-muted-foreground mb-2 uppercase tracking-wider">
+                {t("mars_pool")}
+              </p>
+              <div className="flex flex-wrap gap-3 justify-center">
+                {pool.map((el) => (
+                  <div
+                    key={el.s}
+                    draggable
+                    onDragStart={() => handleDragStart(el)}
+                    onDragEnd={handleDragEnd}
+                    onClick={() => handlePoolItemClick(el)}
+                    className="cursor-grab active:cursor-grabbing bg-card border-2 border-dashed border-primary/50 hover:border-primary rounded-xl p-3 w-24 h-24 flex flex-col items-center justify-center hover:bg-primary/5 transition-colors"
+                  >
+                    <span className="text-3xl font-bold">{el.s}</span>
+                    <span className="text-xs text-muted-foreground">{el.n}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}
