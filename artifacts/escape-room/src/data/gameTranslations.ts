@@ -33,8 +33,8 @@ export const gameContent = {
     },
     venus: {
       question: "What animal is hiding in this image?",
-      options: ["Owl", "Snake", "Lizard", "Frog"],
-      correct: "Owl",
+      options: ["Chameleon", "Snake", "Lizard", "Frog"],
+      correct: "Chameleon",
     },
     hints: {
       jupiter: {
@@ -68,9 +68,9 @@ export const gameContent = {
         answer: "Fluffy=White/Soft/2yrs, Curly=Gray/Silky/3yrs, Spotty=Brown/Thick/1yr, Woolly=Black/Rough/4yrs",
       },
       venus: {
-        small: "Think about the shape of the animal's body and its feathers.",
-        big: "This animal has a large round head and camouflage feathers.",
-        answer: "The correct answer is Owl.",
+        small: "Think about the shape of the animal's body and its tail.",
+        big: "This animal can change its color and has a curly tail.",
+        answer: "The correct answer is Chameleon.",
       },
     },
   },
@@ -108,8 +108,8 @@ export const gameContent = {
     },
     venus: {
       question: "איזה חיה מסתתרת בתמונה?",
-      options: ["ינשוף", "נחש", "לטאה", "צפרדע"],
-      correct: "ינשוף",
+      options: ["זיקית", "נחש", "לטאה", "צפרדע"],
+      correct: "זיקית",
     },
     hints: {
       jupiter: {
@@ -143,9 +143,9 @@ export const gameContent = {
         answer: "פרווה=לבן/רך/2, מתולתל=אפור/משי/3, מנוקד=חום/עבה/1, צמרמורת=שחור/גס/4",
       },
       venus: {
-        small: "חשוב על צורת הגוף של החיה ועל נוצותיה.",
-        big: "לחיה הזו יש ראש גדול ועגול ונוצות הסוואה.",
-        answer: "התשובה הנכונה היא ינשוף.",
+        small: "חשוב על צורת הגוף של החיה ועל זנבה.",
+        big: "לחיה הזו יש יכולת לשנות צבע וזנב מתולתל.",
+        answer: "התשובה הנכונה היא זיקית.",
       },
     },
   },
@@ -183,8 +183,8 @@ export const gameContent = {
     },
     venus: {
       question: "ما الحيوان الذي يختبئ في الصورة؟",
-      options: ["بومة", "ثعبان", "سحلية", "ضفدع"],
-      correct: "بومة",
+      options: ["حرباء", "ثعبان", "سحلية", "ضفدع"],
+      correct: "حرباء",
     },
     hints: {
       jupiter: {
@@ -218,9 +218,9 @@ export const gameContent = {
         answer: "فلافي=أبيض/ناعم/2، كيرلي=رمادي/حريري/3، سبوتي=بني/كثيف/1، وولي=أسود/خشن/4",
       },
       venus: {
-        small: "فكر في شكل جسم الحيوان وريشه.",
-        big: "هذا الحيوان لديه رأس كبير ومستدير وريش تمويه.",
-        answer: "الإجابة الصحيحة هي البومة.",
+        small: "فكر في شكل جسم الحيوان وذيله.",
+        big: "هذا الحيوان يستطيع تغيير لونه وله ذيل ملتوٍ.",
+        answer: "الإجابة الصحيحة هي الحرباء.",
       },
     },
   },
@@ -258,8 +258,8 @@ export const gameContent = {
     },
     venus: {
       question: "Quel animal se cache dans cette image ?",
-      options: ["Hibou", "Serpent", "Lézard", "Grenouille"],
-      correct: "Hibou",
+      options: ["Caméléon", "Serpent", "Lézard", "Grenouille"],
+      correct: "Caméléon",
     },
     hints: {
       jupiter: {
@@ -293,9 +293,9 @@ export const gameContent = {
         answer: "Fluffy=Blanc/Douce/2ans, Curly=Gris/Soyeuse/3ans, Spotty=Brun/Épaisse/1an, Woolly=Noir/Rugueuse/4ans",
       },
       venus: {
-        small: "Pensez à la forme du corps de l'animal et à ses plumes.",
-        big: "Cet animal a une grande tête ronde et des plumes de camouflage.",
-        answer: "La bonne réponse est Hibou.",
+        small: "Pensez à la forme du corps de l'animal et à sa queue.",
+        big: "Cet animal peut changer de couleur et a une queue enroulée.",
+        answer: "La bonne réponse est Caméléon.",
       },
     },
   },
@@ -333,8 +333,8 @@ export const gameContent = {
     },
     venus: {
       question: "Vilket djur gömmer sig i bilden?",
-      options: ["Uggla", "Orm", "Ödla", "Groda"],
-      correct: "Uggla",
+      options: ["Kameleont", "Orm", "Ödla", "Groda"],
+      correct: "Kameleont",
     },
     hints: {
       jupiter: {
@@ -368,9 +368,9 @@ export const gameContent = {
         answer: "Fluffy=Vit/Mjuk/2år, Curly=Grå/Sidenlen/3år, Spotty=Brun/Tjock/1år, Woolly=Svart/Grov/4år",
       },
       venus: {
-        small: "Tänk på djurets kroppsform och dess fjädrar.",
-        big: "Detta djur har ett stort runt huvud och kamouflagefjädrar.",
-        answer: "Rätt svar är Uggla.",
+        small: "Tänk på djurets kroppsform och dess svans.",
+        big: "Detta djur kan ändra färg och har en rullad svans.",
+        answer: "Rätt svar är Kameleont.",
       },
     },
   },
@@ -408,8 +408,8 @@ export const gameContent = {
     },
     venus: {
       question: "この画像に隠れている動物は何ですか？",
-      options: ["フクロウ", "ヘビ", "トカゲ", "カエル"],
-      correct: "フクロウ",
+      options: ["カメレオン", "ヘビ", "トカゲ", "カエル"],
+      correct: "カメレオン",
     },
     hints: {
       jupiter: {
@@ -443,9 +443,9 @@ export const gameContent = {
         answer: "フラフィ=白/柔らかい/2歳, カーリー=灰色/絹のような/3歳, スポッティ=茶色/厚い/1歳, ウーリー=黒/粗い/4歳",
       },
       venus: {
-        small: "動物の体の形と羽について考えてください。",
-        big: "この動物は大きな丸い頭と迷彩の羽を持っています。",
-        answer: "正解はフクロウです。",
+        small: "動物の体の形と尾について考えてください。",
+        big: "この動物は色を変えることができ、巻き尾を持っています。",
+        answer: "正解はカメレオンです。",
       },
     },
   },
@@ -483,8 +483,8 @@ export const gameContent = {
     },
     venus: {
       question: "Quale animale si nasconde in questa immagine?",
-      options: ["Gufo", "Serpente", "Lucertola", "Rana"],
-      correct: "Gufo",
+      options: ["Camaleonte", "Serpente", "Lucertola", "Rana"],
+      correct: "Camaleonte",
     },
     hints: {
       jupiter: {
@@ -518,9 +518,9 @@ export const gameContent = {
         answer: "Fluffy=Bianco/Morbida/2anni, Curly=Grigio/Setosa/3anni, Spotty=Marrone/Spessa/1anno, Woolly=Nero/Ruvida/4anni",
       },
       venus: {
-        small: "Pensa alla forma del corpo dell'animale e alle sue piume.",
-        big: "Questo animale ha una grande testa rotonda e piume mimetiche.",
-        answer: "La risposta corretta è Gufo.",
+        small: "Pensa alla forma del corpo dell'animale e alla sua coda.",
+        big: "Questo animale può cambiare colore e ha una coda arricciata.",
+        answer: "La risposta corretta è Camaleonte.",
       },
     },
   },
@@ -558,8 +558,8 @@ export const gameContent = {
     },
     venus: {
       question: "Какое животное прячется на этом изображении?",
-      options: ["Сова", "Змея", "Ящерица", "Лягушка"],
-      correct: "Сова",
+      options: ["Хамелеон", "Змея", "Ящерица", "Лягушка"],
+      correct: "Хамелеон",
     },
     hints: {
       jupiter: {
@@ -593,9 +593,9 @@ export const gameContent = {
         answer: "Флаффи=Белый/Мягкая/2, Кёрли=Серый/Шелковистая/3, Спотти=Коричневый/Толстая/1, Вули=Чёрный/Грубая/4",
       },
       venus: {
-        small: "Подумайте о форме тела животного и его перьях.",
-        big: "У этого животного большая круглая голова и маскировочные перья.",
-        answer: "Правильный ответ — Сова.",
+        small: "Подумайте о форме тела животного и его хвосте.",
+        big: "Это животное может менять цвет и имеет кольцевой хвост.",
+        answer: "Правильный ответ — Хамелеон.",
       },
     },
   },

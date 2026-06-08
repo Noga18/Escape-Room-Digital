@@ -45,18 +45,18 @@ export default function VenusPage() {
         {t("instructions_venus")}
       </p>
 
-      <div className="w-full max-w-2xl flex flex-col items-center gap-3">
-        {/* Image */}
-        <div className="w-full rounded-2xl border-2 border-primary/30 overflow-hidden aspect-[4/3] relative">
+      <div className="w-full max-w-2xl flex flex-col items-center gap-2">
+        {/* Image - large but fits on screen */}
+        <div className="w-full max-w-lg rounded-xl border-2 border-primary/30 overflow-hidden relative">
           <img
-            src="/owl-camouflage.png"
+            src="/chameleon-camouflage.png"
             alt="Camouflage"
-            className="w-full h-full object-cover"
+            className="w-full h-auto max-h-[320px] object-contain"
           />
         </div>
 
         {/* Question */}
-        <h2 className="text-xl font-bold text-center">{venus.question}</h2>
+        <h2 className="text-lg font-bold text-center">{venus.question}</h2>
 
         {/* Options */}
         <div className="grid grid-cols-2 gap-2 w-full">
@@ -64,7 +64,7 @@ export default function VenusPage() {
             <button
               key={animal}
               onClick={() => handleSelect(animal)}
-              className={`rounded-xl border-2 p-2 text-base font-bold transition-all ${
+              className={`rounded-xl border-2 p-2 text-sm font-bold transition-all ${
                 selected === animal
                   ? "bg-primary border-primary text-primary-foreground"
                   : "bg-card/40 border-primary/30 hover:border-primary hover:bg-primary/10"
@@ -79,7 +79,7 @@ export default function VenusPage() {
         <Button
           data-testid="button-submit-venus"
           size="lg"
-          className="w-full h-10 text-lg"
+          className="w-full h-9 text-base"
           onClick={handleSubmit}
           disabled={!selected}
         >
@@ -91,7 +91,7 @@ export default function VenusPage() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-destructive text-center text-lg"
+            className="text-destructive text-center text-base"
           >
             {t("incorrect")}
           </motion.p>
