@@ -12,7 +12,8 @@ The original design doc (PDF page 9) shows the Mars mission as a **memory game**
 
 ## Implementation decisions
 
-- **Reference is always visible** (unlike the original timed "fridge"). The student explicitly asked to match the reference image exactly, so showing it permanently helps them copy the layout.
+- **Reference is always visible** (unlike the original timed "fridge"). The reference and target grids sit side-by-side (`flex flex-row`) so students can copy directly.
+- **Atomic numbers hidden** from all cards (reference, target, and pool) — only the symbol (e.g., H, He) and element name are shown. The student explicitly asked to match the reference image exactly, so showing it permanently helps them copy the layout.
 - **Drag + click** support: both `draggable` on pool items and `onClick` on slots (to remove) and pool items (to auto-place in first empty slot). This makes the game accessible on both desktop and touch devices.
 - **Grid layout matches `round.cols`** from `gameData.ts`, so each round has its own correct column structure.
 - **State shape**: `grid: (ElementItem|null)[]` — the index IS the slot position. Correctness is checked by `grid.every((item, i) => item && item.s === round.elements[i].s)`.

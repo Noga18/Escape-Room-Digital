@@ -138,73 +138,74 @@ export default function MarsPage() {
           </div>
         )}
 
-        {/* Reference grid — always visible */}
-        <div className="w-full">
-          <p className="text-center text-sm text-muted-foreground mb-2 uppercase tracking-wider">
-            {t("mars_reference")}
-          </p>
-          <div
-            className="grid gap-3 w-full"
-            style={{ gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))` }}
-          >
-            {round.elements.map((el) => (
-              <div
-                key={el.s}
-                className="bg-primary/20 border-2 border-primary rounded-xl p-3 flex flex-col items-center justify-center aspect-square"
-              >
-                <span className="text-sm text-muted-foreground">{el.a}</span>
-                <span className="text-3xl font-bold">{el.s}</span>
-                <span className="text-xs mt-1 text-muted-foreground">{el.n}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Target grid — drop slots */}
-        {phase === "play" && (
-          <div className="w-full">
+        {/* Reference + Target side by side */}
+        <div className="w-full flex flex-col md:flex-row gap-4 md:gap-6">
+          {/* Reference grid */}
+          <div className="flex-1">
             <p className="text-center text-sm text-muted-foreground mb-2 uppercase tracking-wider">
-              {t("mars_target")}
+              {t("mars_reference")}
             </p>
             <div
               className="grid gap-3 w-full"
               style={{ gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))` }}
             >
-              {grid.map((slot, i) => (
+              {round.elements.map((el) => (
                 <div
-                  key={i}
-                  className={`rounded-xl border-2 border-dashed p-3 flex flex-col items-center justify-center aspect-square transition-all ${
-                    slot
-                      ? "bg-primary/30 border-primary cursor-pointer hover:bg-primary/40"
-                      : hoveredSlot === i
-                        ? "bg-primary/10 border-primary"
-                        : "bg-card/30 border-primary/30"
-                  }`}
-                  onClick={() => slot && handleSlotClick(i)}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setHoveredSlot(i);
-                  }}
-                  onDragLeave={() => setHoveredSlot(null)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    handleSlotDrop(i);
-                  }}
+                  key={el.s}
+                  className="bg-primary/20 border-2 border-primary rounded-xl p-3 flex flex-col items-center justify-center aspect-square"
                 >
-                  {slot ? (
-                    <>
-                      <span className="text-sm text-muted-foreground">{slot.a}</span>
-                      <span className="text-3xl font-bold">{slot.s}</span>
-                      <span className="text-xs mt-1 text-muted-foreground">{slot.n}</span>
-                    </>
-                  ) : (
-                    <span className="text-3xl text-muted-foreground/50">+</span>
-                  )}
+                  <span className="text-3xl font-bold">{el.s}</span>
+                  <span className="text-xs mt-1 text-muted-foreground">{el.n}</span>
                 </div>
               ))}
             </div>
           </div>
-        )}
+
+          {/* Target grid — drop slots */}
+          {phase === "play" && (
+            <div className="flex-1">
+              <p className="text-center text-sm text-muted-foreground mb-2 uppercase tracking-wider">
+                {t("mars_target")}
+              </p>
+              <div
+                className="grid gap-3 w-full"
+                style={{ gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))` }}
+              >
+                {grid.map((slot, i) => (
+                  <div
+                    key={i}
+                    className={`rounded-xl border-2 border-dashed p-3 flex flex-col items-center justify-center aspect-square transition-all ${
+                      slot
+                        ? "bg-primary/30 border-primary cursor-pointer hover:bg-primary/40"
+                        : hoveredSlot === i
+                          ? "bg-primary/10 border-primary"
+                          : "bg-card/30 border-primary/30"
+                    }`}
+                    onClick={() => slot && handleSlotClick(i)}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setHoveredSlot(i);
+                    }}
+                    onDragLeave={() => setHoveredSlot(null)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      handleSlotDrop(i);
+                    }}
+                  >
+                    {slot ? (
+                      <>
+                        <span className="text-3xl font-bold">{slot.s}</span>
+                        <span className="text-xs mt-1 text-muted-foreground">{slot.n}</span>
+                      </>
+                    ) : (
+                      <span className="text-3xl text-muted-foreground/50">+</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* Options pool */}
         {phase === "play" && (
@@ -222,8 +223,8 @@ export default function MarsPage() {
                   onClick={() => handlePoolItemClick(el)}
                   className="cursor-grab active:cursor-grabbing bg-card border-2 border-dashed border-primary/50 hover:border-primary rounded-xl p-3 w-24 h-24 flex flex-col items-center justify-center hover:bg-primary/5 transition-colors"
                 >
-                  <span className="text-sm text-muted-foreground">{el.a}</span>
                   <span className="text-3xl font-bold">{el.s}</span>
+                  <span className="text-xs text-muted-foreground">{el.n}</span>
                 </div>
               ))}
             </div>
