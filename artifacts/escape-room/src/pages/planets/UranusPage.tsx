@@ -5,11 +5,12 @@ import { useGame } from "../../context/GameContext";
 import { Button } from "@/components/ui/button";
 import { PlanetLayout } from "../../components/PlanetLayout";
 import { HintSystem } from "../../components/HintSystem";
-import { uranusScenarios, planetColors } from "../../data/gameData";
+import { planetColors } from "../../data/gameData";
+import { getGameContent } from "../../data/gameTranslations";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function UranusPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { completePlanet } = useGame();
   const [, setLocation] = useLocation();
 
@@ -17,8 +18,11 @@ export default function UranusPage() {
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
 
-  const scenario = uranusScenarios[currentS];
-  const progress = (currentS / uranusScenarios.length) * 100;
+  const content = getGameContent(language);
+  const scenarios = content.uranus_scenarios;
+  const scenario = scenarios[currentS];
+  const progress = (currentS / scenarios.length) * 100;
+  const hints = content.hints.uranus;
 
   const handleAnswer = (answer: string) => {
     if (answer === scenario.answer) {
@@ -26,7 +30,7 @@ export default function UranusPage() {
       setFailedAttempts(0);
       setTimeout(() => {
         setFeedback(null);
-        if (currentS + 1 < uranusScenarios.length) {
+        if (currentS + 1 < scenarios.length) {
           setCurrentS(prev => prev + 1);
         } else {
           completePlanet("uranus");
@@ -45,6 +49,7 @@ export default function UranusPage() {
       <p className="text-xl text-muted-foreground mb-8 text-center max-w-2xl">
         {t("instructions_uranus")}
       </p>
+      <p className="text-sm text-muted-foreground mb-4">{currentS + 1} / {scenarios.length}</p>
 
       <div className="w-full max-w-3xl flex flex-col items-center">
         <div className="bg-card/80 p-8 rounded-2xl border border-primary/30 text-center w-full mb-8 shadow-lg">
@@ -57,8 +62,9 @@ export default function UranusPage() {
           <AnimatePresence mode="popLayout">
             {scenario.options.map((opt) => (
               <motion.div key={opt} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Button 
-                  variant="outline" 
+                <Button
+                  data-testid={`button-answer-${opt}`}
+                  variant="outline"
                   className="w-full h-20 text-lg border-primary/20 hover:border-primary hover:bg-primary/10"
                   onClick={() => handleAnswer(opt)}
                 >
@@ -70,9 +76,9 @@ export default function UranusPage() {
         </div>
 
         {feedback && (
-          <motion.div 
-            initial={{ opacity: 0, y: -10 }} 
-            animate={{ opacity: 1, y: 0 }} 
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
             className={`mt-8 text-2xl font-bold ${feedback === 'correct' ? 'text-green-500' : 'text-destructive'}`}
           >
             {feedback === 'correct' ? t('correct') : t('incorrect')}
@@ -80,13 +86,13 @@ export default function UranusPage() {
         )}
 
         <div className="w-full max-w-2xl mt-4">
-          <HintSystem 
-            attempts={failedAttempts} 
+          <HintSystem
+            attempts={failedAttempts}
             hints={{
-              small: "Remember: Capital letters (B) are dominant, lowercase (b) are recessive. You only need one dominant allele to show that trait.",
-              big: "Draw a simple 2x2 Punnett square on a piece of paper to see the combinations.",
-              answer: `The correct answer is: ${scenario.answer}`
-            }} 
+              small: hints.small,
+              big: hints.big,
+              answer: `${hints.answer_prefix} ${scenario.answer}`,
+            }}
           />
         </div>
       </div>

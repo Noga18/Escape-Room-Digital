@@ -1,0 +1,1 @@
+- [Escape room translation architecture](escape-room-translations.md) — game content arrays (questions/clues/hints) in gameTranslations.ts; UI strings in translations.ts; never mix.

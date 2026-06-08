@@ -6,34 +6,34 @@ import { Button } from "@/components/ui/button";
 import { PlanetLayout } from "../../components/PlanetLayout";
 import { HintSystem } from "../../components/HintSystem";
 import { marsRounds, planetColors } from "../../data/gameData";
+import { getGameContent } from "../../data/gameTranslations";
 import { motion, Reorder } from "framer-motion";
 
 export default function MarsPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { completePlanet } = useGame();
   const [, setLocation] = useLocation();
 
   const [currentR, setCurrentR] = useState(0);
   const [phase, setPhase] = useState<"memorize" | "play">("memorize");
   const [timeLeft, setTimeLeft] = useState(0);
-  const [items, setItems] = useState<any[]>([]);
+  const [items, setItems] = useState<typeof marsRounds[0]["elements"]>([]);
   const [failedAttempts, setFailedAttempts] = useState(0);
-  
+
   const round = marsRounds[currentR];
   const progress = (currentR / marsRounds.length) * 100;
+  const hints = getGameContent(language).hints.mars;
 
   useEffect(() => {
-    // Start memorize phase
     setPhase("memorize");
     setTimeLeft(round.time);
     setItems([...round.elements]);
-    
+
     const interval = setInterval(() => {
       setTimeLeft(prev => {
         if (prev <= 1) {
           clearInterval(interval);
           setPhase("play");
-          // Shuffle items for play phase
           setItems([...round.elements].sort(() => Math.random() - 0.5));
           return 0;
         }
@@ -68,20 +68,20 @@ export default function MarsPage() {
       <div className="w-full max-w-3xl flex flex-col items-center">
         {phase === "memorize" ? (
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-primary mb-4">Memorize!</h2>
+            <h2 className="text-3xl font-bold text-primary mb-4">{t("mars_memorize")}</h2>
             <div className="text-6xl font-mono text-primary-foreground">{timeLeft}s</div>
           </div>
         ) : (
           <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold mb-4">Drag to Reorder</h2>
-            <p className="text-muted-foreground">Restore the original order from left to right, top to bottom.</p>
+            <h2 className="text-2xl font-bold mb-4">{t("mars_drag")}</h2>
+            <p className="text-muted-foreground">{t("mars_restore")}</p>
           </div>
         )}
 
         <div className="w-full p-8 bg-card/50 rounded-2xl border border-border">
           {phase === "memorize" ? (
-            <div 
-              className="grid gap-4 w-full" 
+            <div
+              className="grid gap-4 w-full"
               style={{ gridTemplateColumns: `repeat(${round.cols}, minmax(0, 1fr))` }}
             >
               {round.elements.map(el => (
@@ -93,10 +93,10 @@ export default function MarsPage() {
               ))}
             </div>
           ) : (
-            <Reorder.Group 
-              axis="y" 
-              values={items} 
-              onReorder={setItems} 
+            <Reorder.Group
+              axis="y"
+              values={items}
+              onReorder={setItems}
               className="flex flex-wrap gap-4 justify-center"
             >
               {items.map(el => (
@@ -113,16 +113,21 @@ export default function MarsPage() {
 
         {phase === "play" && (
           <div className="mt-8 flex flex-col items-center w-full">
-            <Button size="lg" className="w-64 h-14 text-xl" onClick={checkOrder}>
-              Check Order
+            <Button
+              data-testid="button-check-order"
+              size="lg"
+              className="w-64 h-14 text-xl"
+              onClick={checkOrder}
+            >
+              {t("mars_check")}
             </Button>
-            <HintSystem 
-              attempts={failedAttempts} 
+            <HintSystem
+              attempts={failedAttempts}
               hints={{
-                small: "Think about the atomic numbers (the small numbers). They go in order!",
-                big: `The first element is ${round.elements[0].n} (${round.elements[0].s})`,
-                answer: `The order is: ${round.elements.map(e=>e.s).join(", ")}`
-              }} 
+                small: hints.small,
+                big: `${hints.big_prefix} ${round.elements[0].n} (${round.elements[0].s})`,
+                answer: `${hints.answer_prefix} ${round.elements.map(e => e.s).join(", ")}`,
+              }}
             />
           </div>
         )}
