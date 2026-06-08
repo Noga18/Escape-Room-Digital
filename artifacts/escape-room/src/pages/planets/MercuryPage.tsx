@@ -43,19 +43,20 @@ export default function MercuryPage() {
 
   return (
     <PlanetLayout title={t("mercury")} color={planetColors.mercury} progress={(placedParts.length / robotPartIds.length) * 100}>
-      <p className="text-xl text-muted-foreground mb-8 text-center max-w-2xl">
+      <p className="text-sm text-muted-foreground mb-2 text-center max-w-2xl">
         {t("instructions_mercury")}
       </p>
 
-      <div className="flex flex-col md:flex-row gap-12 w-full max-w-6xl items-center justify-center">
-        <div className="flex-1 flex flex-wrap gap-4 justify-center md:justify-start">
+      <div className="flex flex-col gap-3 w-full max-w-2xl items-center">
+        {/* Available parts */}
+        <div className="flex flex-wrap gap-2 justify-center">
           {availableParts.map(partId => (
             <motion.div
               key={partId}
               layoutId={partId}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              className="bg-card border-2 border-primary/50 text-primary-foreground p-4 rounded-xl cursor-pointer hover:bg-primary/20 shadow-[0_0_15px_rgba(255,255,255,0.1)]"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-card border-2 border-primary/50 text-primary-foreground px-3 py-1.5 rounded-lg cursor-pointer hover:bg-primary/20 text-sm font-bold"
               onClick={() => handlePlacePart(partId)}
               data-testid={`part-${partId}`}
             >
@@ -64,50 +65,56 @@ export default function MercuryPage() {
           ))}
         </div>
 
-        <div className="flex-1 flex flex-col items-center justify-center min-h-[500px] w-full max-w-[400px] border-4 border-dashed border-border rounded-3xl p-8 relative bg-black/20">
+        {/* Assembly area - smaller */}
+        <div className="flex flex-col items-center justify-center min-h-[300px] w-full max-w-[280px] border-2 border-dashed border-border rounded-2xl p-4 relative bg-black/20">
           <Bot className="absolute inset-0 w-full h-full text-white/5 pointer-events-none" />
 
-          <div className="relative z-10 flex flex-col gap-4 items-center">
+          <div className="relative z-10 flex flex-col gap-1 items-center">
+            {/* Antenna */}
             {placedParts.includes('antenna') && (
-              <motion.div layoutId="antenna" className="absolute -top-12 w-2 h-16 bg-red-500 rounded-full animate-pulse" />
+              <motion.div layoutId="antenna" className="absolute -top-8 w-1.5 h-10 bg-red-500 rounded-full animate-pulse" />
             )}
 
+            {/* Head */}
             {placedParts.includes('head') && (
-              <motion.div layoutId="head" className="w-24 h-24 bg-gray-400 rounded-lg border-4 border-gray-600 shadow-[0_0_20px_rgba(255,255,255,0.5)]" />
+              <motion.div layoutId="head" className="w-16 h-16 bg-gray-400 rounded-md border-2 border-gray-600" />
             )}
 
-            <div className="flex gap-4 items-center">
+            {/* Arms + Torso */}
+            <div className="flex gap-2 items-center">
               {placedParts.includes('leftArm') ? (
-                <motion.div layoutId="leftArm" className="w-12 h-32 bg-gray-400 rounded-full border-4 border-gray-600" />
-              ) : <div className="w-12 h-32" />}
+                <motion.div layoutId="leftArm" className="w-8 h-20 bg-gray-400 rounded-full border-2 border-gray-600" />
+              ) : <div className="w-8 h-20" />}
 
               {placedParts.includes('torso') ? (
-                <motion.div layoutId="torso" className="w-32 h-40 bg-gray-300 rounded-2xl border-4 border-gray-600" />
-              ) : <div className="w-32 h-40" />}
+                <motion.div layoutId="torso" className="w-20 h-24 bg-gray-300 rounded-xl border-2 border-gray-600" />
+              ) : <div className="w-20 h-24" />}
 
               {placedParts.includes('rightArm') ? (
-                <motion.div layoutId="rightArm" className="w-12 h-32 bg-gray-400 rounded-full border-4 border-gray-600" />
-              ) : <div className="w-12 h-32" />}
+                <motion.div layoutId="rightArm" className="w-8 h-20 bg-gray-400 rounded-full border-2 border-gray-600" />
+              ) : <div className="w-8 h-20" />}
             </div>
 
-            <div className="flex gap-4">
+            {/* Legs */}
+            <div className="flex gap-6">
               {placedParts.includes('leftLeg') ? (
-                <motion.div layoutId="leftLeg" className="w-12 h-32 bg-gray-500 rounded-b-xl border-4 border-gray-700" />
-              ) : <div className="w-12 h-32" />}
+                <motion.div layoutId="leftLeg" className="w-8 h-20 bg-gray-500 rounded-b-lg border-2 border-gray-700" />
+              ) : <div className="w-8 h-20" />}
 
               {placedParts.includes('rightLeg') ? (
-                <motion.div layoutId="rightLeg" className="w-12 h-32 bg-gray-500 rounded-b-xl border-4 border-gray-700" />
-              ) : <div className="w-12 h-32" />}
+                <motion.div layoutId="rightLeg" className="w-8 h-20 bg-gray-500 rounded-b-lg border-2 border-gray-700" />
+              ) : <div className="w-8 h-20" />}
             </div>
           </div>
 
+          {/* Completion overlay */}
           {placedParts.length === robotPartIds.length && (
             <motion.div
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               className="absolute inset-0 flex items-center justify-center z-20"
             >
-              <div className="text-4xl font-bold text-green-400 drop-shadow-[0_0_20px_rgba(74,222,128,1)] bg-black/80 px-8 py-4 rounded-full border border-green-500 text-center">
+              <div className="text-2xl font-bold text-green-400 drop-shadow-[0_0_20px_rgba(74,222,128,1)] bg-black/80 px-4 py-2 rounded-full border border-green-500 text-center">
                 {t("system_online")}
               </div>
             </motion.div>
