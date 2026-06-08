@@ -14,7 +14,7 @@ export function PlanetLayout({ title, color, progress, children }: PlanetLayoutP
     <div className="min-h-[100dvh] p-4 md:p-8 max-w-5xl mx-auto flex flex-col">
       <div className="mb-6 md:mb-10">
         <h1 
-          className="text-4xl md:text-6xl font-bold mb-4 uppercase tracking-widest"
+          className="text-4xl md:text-6xl font-bold mb-4 uppercase tracking-widest text-center w-full"
           style={{ 
             color, 
             textShadow: `0 0 20px ${color}80, 0 0 40px ${color}40` 
