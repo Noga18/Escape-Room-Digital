@@ -120,38 +120,37 @@ export default function MarsPage() {
 
   return (
     <PlanetLayout title={t("mars")} color={planetColors.mars} progress={progress}>
-      <p className="text-xl text-muted-foreground mb-4 text-center max-w-2xl">
+      <p className="text-sm text-muted-foreground mb-2 text-center max-w-2xl">
         {t("instructions_mars")}
       </p>
 
-      <div className="w-full max-w-4xl flex flex-col items-center gap-6">
+      <div className="w-full max-w-4xl flex flex-col items-center gap-2">
         {/* Phase indicator */}
         {phase === "memorize" ? (
-          <div className="text-center mb-2">
-            <h2 className="text-3xl font-bold text-primary mb-4">{t("mars_memorize")}</h2>
-            <div className="text-6xl font-mono text-primary-foreground">{timeLeft}s</div>
+          <div className="text-center mb-1">
+            <h2 className="text-lg font-bold text-primary mb-0">{t("mars_memorize")}</h2>
+            <div className="text-3xl font-mono text-primary-foreground">{timeLeft}s</div>
           </div>
         ) : (
-          <div className="text-center mb-2">
-            <h2 className="text-2xl font-bold mb-4">{t("mars_drag")}</h2>
-            <p className="text-muted-foreground">{t("mars_restore")}</p>
+          <div className="text-center mb-1">
+            <h2 className="text-base font-bold mb-0">{t("mars_drag")}</h2>
           </div>
         )}
 
         {/* Reference grid — only during memorize phase */}
         {phase === "memorize" && (
-          <div className="w-full">
+          <div className="w-full max-w-xl mx-auto">
             <div
-              className="grid gap-3 w-full max-w-2xl mx-auto"
+              className="grid gap-1 w-full"
               style={{ gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))` }}
             >
               {round.elements.map((el) => (
                 <div
                   key={el.s}
-                  className="bg-primary/20 border-2 border-primary rounded-xl p-3 flex flex-col items-center justify-center aspect-square"
+                  className="bg-primary/20 border-2 border-primary rounded-lg p-1 flex flex-col items-center justify-center"
                 >
-                  <span className="text-3xl font-bold">{el.s}</span>
-                  <span className="text-xs mt-1 text-muted-foreground">{el.n}</span>
+                  <span className="text-lg font-bold">{el.s}</span>
+                  <span className="text-[10px] text-muted-foreground">{el.n}</span>
                 </div>
               ))}
             </div>
@@ -160,20 +159,20 @@ export default function MarsPage() {
 
         {/* Target grid + Options pool — only during play phase */}
         {phase === "play" && (
-          <div className="w-full flex flex-col md:flex-row gap-4 md:gap-6">
+          <div className="w-full flex flex-col md:flex-row gap-2 md:gap-3">
             {/* Target grid — drop slots */}
             <div className="flex-1">
-              <p className="text-center text-sm text-muted-foreground mb-2 uppercase tracking-wider">
+              <p className="text-center text-xs text-muted-foreground mb-1 uppercase tracking-wider">
                 {t("mars_target")}
               </p>
               <div
-                className="grid gap-3 w-full"
+                className="grid gap-2 w-full"
                 style={{ gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))` }}
               >
                 {grid.map((slot, i) => (
                   <div
                     key={i}
-                    className={`rounded-xl border-2 border-dashed p-3 flex flex-col items-center justify-center aspect-square transition-all ${
+                    className={`rounded-xl border-2 border-dashed p-2 flex flex-col items-center justify-center transition-all ${
                       slot
                         ? "bg-primary/30 border-primary cursor-pointer hover:bg-primary/40"
                         : hoveredSlot === i
@@ -193,11 +192,11 @@ export default function MarsPage() {
                   >
                     {slot ? (
                       <>
-                        <span className="text-3xl font-bold">{slot.s}</span>
-                        <span className="text-xs mt-1 text-muted-foreground">{slot.n}</span>
+                        <span className="text-xl font-bold">{slot.s}</span>
+                        <span className="text-xs text-muted-foreground">{slot.n}</span>
                       </>
                     ) : (
-                      <span className="text-3xl text-muted-foreground/50">+</span>
+                      <span className="text-xl text-muted-foreground/50">+</span>
                     )}
                   </div>
                 ))}
@@ -206,10 +205,10 @@ export default function MarsPage() {
 
             {/* Options pool */}
             <div className="flex-1">
-              <p className="text-center text-sm text-muted-foreground mb-2 uppercase tracking-wider">
+              <p className="text-center text-xs text-muted-foreground mb-1 uppercase tracking-wider">
                 {t("mars_pool")}
               </p>
-              <div className="flex flex-wrap gap-3 justify-center">
+              <div className="flex flex-wrap gap-2 justify-center">
                 {pool.map((el) => (
                   <div
                     key={el.s}
@@ -217,9 +216,9 @@ export default function MarsPage() {
                     onDragStart={() => handleDragStart(el)}
                     onDragEnd={handleDragEnd}
                     onClick={() => handlePoolItemClick(el)}
-                    className="cursor-grab active:cursor-grabbing bg-card border-2 border-dashed border-primary/50 hover:border-primary rounded-xl p-3 w-24 h-24 flex flex-col items-center justify-center hover:bg-primary/5 transition-colors"
+                    className="cursor-grab active:cursor-grabbing bg-card border-2 border-dashed border-primary/50 hover:border-primary rounded-xl p-2 w-16 h-16 flex flex-col items-center justify-center hover:bg-primary/5 transition-colors"
                   >
-                    <span className="text-3xl font-bold">{el.s}</span>
+                    <span className="text-xl font-bold">{el.s}</span>
                     <span className="text-xs text-muted-foreground">{el.n}</span>
                   </div>
                 ))}
@@ -230,11 +229,11 @@ export default function MarsPage() {
 
         {/* Check button */}
         {phase === "play" && (
-          <div className="mt-4 flex flex-col items-center w-full">
+          <div className="mt-2 flex flex-col items-center w-full">
             <Button
               data-testid="button-check-order"
               size="lg"
-              className="w-64 h-14 text-xl"
+              className="w-48 h-10 text-lg"
               onClick={checkOrder}
               disabled={grid.some((slot) => slot === null)}
             >
