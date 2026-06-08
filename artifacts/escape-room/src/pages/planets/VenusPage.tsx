@@ -14,13 +14,22 @@ export default function VenusPage() {
   const { completePlanet } = useGame();
   const [, setLocation] = useLocation();
 
+  const [currentStage, setCurrentStage] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [showError, setShowError] = useState(false);
 
   const content = getGameContent(language);
-  const venus = content.venus;
+  const venusStages = content.venus as Array<{
+    question: string;
+    image: string;
+    options: string[];
+    correct: string;
+  }>;
   const hints = content.hints.venus;
+
+  const stage = venusStages[currentStage];
+  const isLastStage = currentStage === venusStages.length - 1;
 
   const handleSelect = (animal: string) => {
     setSelected(animal);
@@ -29,9 +38,16 @@ export default function VenusPage() {
 
   const handleSubmit = () => {
     if (!selected) return;
-    if (selected === venus.correct) {
-      completePlanet("venus");
-      setLocation("/solar-system");
+    if (selected === stage.correct) {
+      if (isLastStage) {
+        completePlanet("venus");
+        setLocation("/solar-system");
+      } else {
+        setCurrentStage((prev) => prev + 1);
+        setSelected(null);
+        setFailedAttempts(0);
+        setShowError(false);
+      }
     } else {
       setFailedAttempts((prev) => prev + 1);
       setShowError(true);
@@ -45,22 +61,34 @@ export default function VenusPage() {
         {t("instructions_venus")}
       </p>
 
+      {/* Stage indicator */}
+      <div className="flex gap-2 mb-2">
+        {venusStages.map((_, i) => (
+          <div
+            key={i}
+            className={`w-3 h-3 rounded-full ${
+              i <= currentStage ? "bg-primary" : "bg-primary/30"
+            }`}
+          />
+        ))}
+      </div>
+
       <div className="w-full max-w-2xl flex flex-col items-center gap-2">
-        {/* Image - large but fits on screen */}
+        {/* Image */}
         <div className="w-full max-w-lg rounded-xl border-2 border-primary/30 overflow-hidden relative">
           <img
-            src="/chameleon-camouflage.png"
+            src={stage.image}
             alt="Camouflage"
-            className="w-full h-auto max-h-[320px] object-contain"
+            className="w-full h-auto max-h-[260px] object-contain"
           />
         </div>
 
         {/* Question */}
-        <h2 className="text-lg font-bold text-center">{venus.question}</h2>
+        <h2 className="text-lg font-bold text-center">{stage.question}</h2>
 
         {/* Options */}
         <div className="grid grid-cols-2 gap-2 w-full">
-          {venus.options.map((animal) => (
+          {stage.options.map((animal) => (
             <button
               key={animal}
               onClick={() => handleSelect(animal)}
@@ -83,7 +111,7 @@ export default function VenusPage() {
           onClick={handleSubmit}
           disabled={!selected}
         >
-          {t("submit")}
+          {isLastStage ? t("submit") : t("next")}
         </Button>
 
         {/* Error message */}

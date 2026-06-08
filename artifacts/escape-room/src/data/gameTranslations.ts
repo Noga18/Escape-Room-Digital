@@ -31,11 +31,26 @@ export const gameContent = {
       wools: { soft: "soft", rough: "rough", silky: "silky", thick: "thick" },
       hint_answer: "Fluffy=White/Soft/2yrs, Curly=Gray/Silky/3yrs, Spotty=Brown/Thick/1yr, Woolly=Black/Rough/4yrs",
     },
-    venus: {
-      question: "What animal is hiding in this image?",
-      options: ["Chameleon", "Snake", "Lizard", "Frog"],
-      correct: "Chameleon",
-    },
+    venus: [
+      {
+        question: "What animal is hiding in this image?",
+        image: "/owl-camouflage.png",
+        options: ["Owl", "Snake", "Lizard", "Frog"],
+        correct: "Owl",
+      },
+      {
+        question: "What animal is hiding in this image?",
+        image: "/chameleon-camouflage.png",
+        options: ["Chameleon", "Snake", "Lizard", "Frog"],
+        correct: "Chameleon",
+      },
+      {
+        question: "What animal is hiding in this image?",
+        image: "/leaf-insect-camouflage.png",
+        options: ["Leaf Insect", "Grasshopper", "Stick Insect", "Mantis"],
+        correct: "Leaf Insect",
+      },
+    ],
     hints: {
       jupiter: {
         small: "Look closely at the options and eliminate the obvious wrong ones.",
@@ -68,9 +83,9 @@ export const gameContent = {
         answer: "Fluffy=White/Soft/2yrs, Curly=Gray/Silky/3yrs, Spotty=Brown/Thick/1yr, Woolly=Black/Rough/4yrs",
       },
       venus: {
-        small: "Think about the shape of the animal's body and its tail.",
-        big: "This animal can change its color and has a curly tail.",
-        answer: "The correct answer is Chameleon.",
+        small: "Look carefully at the image. The animal is hiding in plain sight.",
+        big: "Pay attention to the shape and texture. Look for eyes, legs, or wings.",
+        answer: "Keep trying! The animal is well camouflaged.",
       },
     },
   },
@@ -106,11 +121,26 @@ export const gameContent = {
       wools: { soft: "רך", rough: "גס", silky: "משי", thick: "עבה" },
       hint_answer: "פרווה=לבן/רך/2 שנים, מתולתל=אפור/משי/3 שנים, מנוקד=חום/עבה/שנה, צמרמורת=שחור/גס/4 שנים",
     },
-    venus: {
-      question: "איזה חיה מסתתרת בתמונה?",
-      options: ["זיקית", "נחש", "לטאה", "צפרדע"],
-      correct: "זיקית",
-    },
+    venus: [
+      {
+        question: "איזה חיה מסתתרת בתמונה?",
+        image: "/owl-camouflage.png",
+        options: ["ינשוף", "נחש", "לטאה", "צפרדע"],
+        correct: "ינשוף",
+      },
+      {
+        question: "איזה חיה מסתתרת בתמונה?",
+        image: "/chameleon-camouflage.png",
+        options: ["זיקית", "נחש", "לטאה", "צפרדע"],
+        correct: "זיקית",
+      },
+      {
+        question: "איזה חיה מסתתרת בתמונה?",
+        image: "/leaf-insect-camouflage.png",
+        options: ["חיפושית עלה", "חגב", "מקלונית", "ציקדה"],
+        correct: "חיפושית עלה",
+      },
+    ],
     hints: {
       jupiter: {
         small: "הסתכל בקפידה על האפשרויות וסלק את הלא נכונות.",
@@ -143,9 +173,9 @@ export const gameContent = {
         answer: "פרווה=לבן/רך/2, מתולתל=אפור/משי/3, מנוקד=חום/עבה/1, צמרמורת=שחור/גס/4",
       },
       venus: {
-        small: "חשוב על צורת הגוף של החיה ועל זנבה.",
-        big: "לחיה הזו יש יכולת לשנות צבע וזנב מתולתל.",
-        answer: "התשובה הנכונה היא זיקית.",
+        small: "הסתכל בקפידה על התמונה. החיה מסתתרת במבט פשוט.",
+        big: "שים לב לצורה ולמרקם. חפש עיניים, רגליים או כנפיים.",
+        answer: "המשיך לנסות! החיה מוסתרת היטב.",
       },
     },
   },
@@ -181,11 +211,26 @@ export const gameContent = {
       wools: { soft: "ناعم", rough: "خشن", silky: "حريري", thick: "كثيف" },
       hint_answer: "فلافي=أبيض/ناعم/2، كيرلي=رمادي/حريري/3، سبوتي=بني/كثيف/1، وولي=أسود/خشن/4",
     },
-    venus: {
-      question: "ما الحيوان الذي يختبئ في الصورة؟",
-      options: ["حرباء", "ثعبان", "سحلية", "ضفدع"],
-      correct: "حرباء",
-    },
+    venus: [
+      {
+        question: "ما الحيوان الذي يختبئ في الصورة؟",
+        image: "/owl-camouflage.png",
+        options: ["بومة", "ثعبان", "سحلية", "ضفدع"],
+        correct: "بومة",
+      },
+      {
+        question: "ما الحيوان الذي يختبئ في الصورة؟",
+        image: "/chameleon-camouflage.png",
+        options: ["حرباء", "ثعبان", "سحלية", "ضفدع"],
+        correct: "حرباء",
+      },
+      {
+        question: "ما الحيوان الذي يختبئ في الصورة؟",
+        image: "/leaf-insect-camouflage.png",
+        options: ["حشرة الورقة", "جندب", "حشرة العصا", "فرس النبي"],
+        correct: "حشرة الورقة",
+      },
+    ],
     hints: {
       jupiter: {
         small: "انظر بعناية إلى الخيارات وتخلص من الواضح الخطأ.",
@@ -218,9 +263,9 @@ export const gameContent = {
         answer: "فلافي=أبيض/ناعم/2، كيرلي=رمادي/حريري/3، سبوتي=بني/كثيف/1، وولي=أسود/خشن/4",
       },
       venus: {
-        small: "فكر في شكل جسم الحيوان وذيله.",
-        big: "هذا الحيوان يستطيع تغيير لونه وله ذيل ملتوٍ.",
-        answer: "الإجابة الصحيحة هي الحرباء.",
+        small: "انظر بعناية إلى الصورة. الحيوان يختبئ في مكان ظاهر.",
+        big: "انتبه إلى الشكل والملمس. ابحث عن العيون أو الأرجل أو الأجنحة.",
+        answer: "استمر في المحاولة! الحيوان يتخفى بشكل جيد.",
       },
     },
   },
@@ -256,11 +301,26 @@ export const gameContent = {
       wools: { soft: "douce", rough: "rugueuse", silky: "soyeuse", thick: "épaisse" },
       hint_answer: "Fluffy=Blanc/Douce/2ans, Curly=Gris/Soyeuse/3ans, Spotty=Brun/Épaisse/1an, Woolly=Noir/Rugueuse/4ans",
     },
-    venus: {
-      question: "Quel animal se cache dans cette image ?",
-      options: ["Caméléon", "Serpent", "Lézard", "Grenouille"],
-      correct: "Caméléon",
-    },
+    venus: [
+      {
+        question: "Quel animal se cache dans cette image ?",
+        image: "/owl-camouflage.png",
+        options: ["Hibou", "Serpent", "Lézard", "Grenouille"],
+        correct: "Hibou",
+      },
+      {
+        question: "Quel animal se cache dans cette image ?",
+        image: "/chameleon-camouflage.png",
+        options: ["Caméléon", "Serpent", "Lézard", "Grenouille"],
+        correct: "Caméléon",
+      },
+      {
+        question: "Quel animal se cache dans cette image ?",
+        image: "/leaf-insect-camouflage.png",
+        options: ["Phyllie", "Sauterelle", "Phasme", "Mante religieuse"],
+        correct: "Phyllie",
+      },
+    ],
     hints: {
       jupiter: {
         small: "Regardez attentivement les options et éliminez les évidement incorrectes.",
@@ -293,9 +353,9 @@ export const gameContent = {
         answer: "Fluffy=Blanc/Douce/2ans, Curly=Gris/Soyeuse/3ans, Spotty=Brun/Épaisse/1an, Woolly=Noir/Rugueuse/4ans",
       },
       venus: {
-        small: "Pensez à la forme du corps de l'animal et à sa queue.",
-        big: "Cet animal peut changer de couleur et a une queue enroulée.",
-        answer: "La bonne réponse est Caméléon.",
+        small: "Regardez attentivement l'image. L'animal se cache à l'air libre.",
+        big: "Faites attention à la forme et à la texture. Cherchez des yeux, des pattes ou des ailes.",
+        answer: "Continuez d'essayer ! L'animal est bien camouflé.",
       },
     },
   },
@@ -331,11 +391,26 @@ export const gameContent = {
       wools: { soft: "mjuk", rough: "grov", silky: "sidenlen", thick: "tjock" },
       hint_answer: "Fluffy=Vit/Mjuk/2år, Curly=Grå/Sidenlen/3år, Spotty=Brun/Tjock/1år, Woolly=Svart/Grov/4år",
     },
-    venus: {
-      question: "Vilket djur gömmer sig i bilden?",
-      options: ["Kameleont", "Orm", "Ödla", "Groda"],
-      correct: "Kameleont",
-    },
+    venus: [
+      {
+        question: "Vilket djur gömmer sig i bilden?",
+        image: "/owl-camouflage.png",
+        options: ["Uggla", "Orm", "Ödla", "Groda"],
+        correct: "Uggla",
+      },
+      {
+        question: "Vilket djur gömmer sig i bilden?",
+        image: "/chameleon-camouflage.png",
+        options: ["Kameleont", "Orm", "Ödla", "Groda"],
+        correct: "Kameleont",
+      },
+      {
+        question: "Vilket djur gömmer sig i bilden?",
+        image: "/leaf-insect-camouflage.png",
+        options: ["Bladinsekt", "Gräshoppa", "Spökskräcka", "Bönsyrsa"],
+        correct: "Bladinsekt",
+      },
+    ],
     hints: {
       jupiter: {
         small: "Titta noga på alternativen och eliminera de uppenbara felaktiga.",
@@ -368,9 +443,9 @@ export const gameContent = {
         answer: "Fluffy=Vit/Mjuk/2år, Curly=Grå/Sidenlen/3år, Spotty=Brun/Tjock/1år, Woolly=Svart/Grov/4år",
       },
       venus: {
-        small: "Tänk på djurets kroppsform och dess svans.",
-        big: "Detta djur kan ändra färg och har en rullad svans.",
-        answer: "Rätt svar är Kameleont.",
+        small: "Titta noga på bilden. Djuret gömmer sig på öppen plats.",
+        big: "Var uppmärksam på form och textur. Leta efter ögon, ben eller vingar.",
+        answer: "Fortsätt försöka! Djuret är väl kamouflerat.",
       },
     },
   },
@@ -406,11 +481,26 @@ export const gameContent = {
       wools: { soft: "柔らかい", rough: "粗い", silky: "絹のような", thick: "厚い" },
       hint_answer: "フラフィ=白/柔らかい/2歳, カーリー=灰色/絹のような/3歳, スポッティ=茶色/厚い/1歳, ウーリー=黒/粗い/4歳",
     },
-    venus: {
-      question: "この画像に隠れている動物は何ですか？",
-      options: ["カメレオン", "ヘビ", "トカゲ", "カエル"],
-      correct: "カメレオン",
-    },
+    venus: [
+      {
+        question: "この画像に隠れている動物は何ですか？",
+        image: "/owl-camouflage.png",
+        options: ["フクロウ", "ヘビ", "トカゲ", "カエル"],
+        correct: "フクロウ",
+      },
+      {
+        question: "この画像に隠れている動物は何ですか？",
+        image: "/chameleon-camouflage.png",
+        options: ["カメレオン", "ヘビ", "トカゲ", "カエル"],
+        correct: "カメレオン",
+      },
+      {
+        question: "この画像に隠れている動物は何ですか？",
+        image: "/leaf-insect-camouflage.png",
+        options: ["コノハムシ", "バッタ", "ナナフシ", "カマキリ"],
+        correct: "コノハムシ",
+      },
+    ],
     hints: {
       jupiter: {
         small: "選択肢をよく見て、明らかに間違っているものを消去してください。",
@@ -443,9 +533,9 @@ export const gameContent = {
         answer: "フラフィ=白/柔らかい/2歳, カーリー=灰色/絹のような/3歳, スポッティ=茶色/厚い/1歳, ウーリー=黒/粗い/4歳",
       },
       venus: {
-        small: "動物の体の形と尾について考えてください。",
-        big: "この動物は色を変えることができ、巻き尾を持っています。",
-        answer: "正解はカメレオンです。",
+        small: "画像をよく見てください。動物は隠れていますが、見える場所にいます。",
+        big: "形と質感に注目してください。目、脚、羽を探してみてください。",
+        answer: "続けてみてください！動物はうまく擬態しています。",
       },
     },
   },
@@ -481,11 +571,26 @@ export const gameContent = {
       wools: { soft: "morbida", rough: "ruvida", silky: "setosa", thick: "spessa" },
       hint_answer: "Fluffy=Bianco/Morbida/2anni, Curly=Grigio/Setosa/3anni, Spotty=Marrone/Spessa/1anno, Woolly=Nero/Ruvida/4anni",
     },
-    venus: {
-      question: "Quale animale si nasconde in questa immagine?",
-      options: ["Camaleonte", "Serpente", "Lucertola", "Rana"],
-      correct: "Camaleonte",
-    },
+    venus: [
+      {
+        question: "Quale animale si nasconde in questa immagine?",
+        image: "/owl-camouflage.png",
+        options: ["Gufo", "Serpente", "Lucertola", "Rana"],
+        correct: "Gufo",
+      },
+      {
+        question: "Quale animale si nasconde in questa immagine?",
+        image: "/chameleon-camouflage.png",
+        options: ["Camaleonte", "Serpente", "Lucertola", "Rana"],
+        correct: "Camaleonte",
+      },
+      {
+        question: "Quale animale si nasconde in questa immagine?",
+        image: "/leaf-insect-camouflage.png",
+        options: ["Insetto-foglia", "Cavalletta", "Insetto-stecco", "Mantide religiosa"],
+        correct: "Insetto-foglia",
+      },
+    ],
     hints: {
       jupiter: {
         small: "Guarda attentamente le opzioni ed elimina quelle ovviamente errate.",
@@ -518,9 +623,9 @@ export const gameContent = {
         answer: "Fluffy=Bianco/Morbida/2anni, Curly=Grigio/Setosa/3anni, Spotty=Marrone/Spessa/1anno, Woolly=Nero/Ruvida/4anni",
       },
       venus: {
-        small: "Pensa alla forma del corpo dell'animale e alla sua coda.",
-        big: "Questo animale può cambiare colore e ha una coda arricciata.",
-        answer: "La risposta corretta è Camaleonte.",
+        small: "Guarda attentamente l'immagine. L'animale si nasconde in bella vista.",
+        big: "Presta attenzione alla forma e alla consistenza. Cerca occhi, zampe o ali.",
+        answer: "Continua a provare! L'animale è ben mimetizzato.",
       },
     },
   },
@@ -556,11 +661,26 @@ export const gameContent = {
       wools: { soft: "мягкая", rough: "грубая", silky: "шелковистая", thick: "толстая" },
       hint_answer: "Флаффи=Белый/Мягкая/2, Кёрли=Серый/Шелковистая/3, Спотти=Коричневый/Толстая/1, Вули=Чёрный/Грубая/4",
     },
-    venus: {
-      question: "Какое животное прячется на этом изображении?",
-      options: ["Хамелеон", "Змея", "Ящерица", "Лягушка"],
-      correct: "Хамелеон",
-    },
+    venus: [
+      {
+        question: "Какое животное прячется на этом изображении?",
+        image: "/owl-camouflage.png",
+        options: ["Сова", "Змея", "Ящерица", "Лягушка"],
+        correct: "Сова",
+      },
+      {
+        question: "Какое животное прячется на этом изображении?",
+        image: "/chameleon-camouflage.png",
+        options: ["Хамелеон", "Змея", "Ящерица", "Лягушка"],
+        correct: "Хамелеон",
+      },
+      {
+        question: "Какое животное прячется на этом изображении?",
+        image: "/leaf-insect-camouflage.png",
+        options: ["Листовидка", "Кузнечик", "Палочник", "Богомол"],
+        correct: "Листовидка",
+      },
+    ],
     hints: {
       jupiter: {
         small: "Внимательно посмотрите на варианты и исключите явно неправильные.",
@@ -593,9 +713,9 @@ export const gameContent = {
         answer: "Флаффи=Белый/Мягкая/2, Кёрли=Серый/Шелковистая/3, Спотти=Коричневый/Толстая/1, Вули=Чёрный/Грубая/4",
       },
       venus: {
-        small: "Подумайте о форме тела животного и его хвосте.",
-        big: "Это животное может менять цвет и имеет кольцевой хвост.",
-        answer: "Правильный ответ — Хамелеон.",
+        small: "Внимательно посмотрите на изображение. Животное прячется на видном месте.",
+        big: "Обратите внимание на форму и текстуру. Ищите глаза, ноги или крылья.",
+        answer: "Продолжайте попытки! Животное хорошо замаскировано.",
       },
     },
   },
