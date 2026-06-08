@@ -57,13 +57,14 @@ export const uranusScenarios = [
 ];
 
 export const earthSolution = [
-  "move_forward()", 
-  "move_forward()", 
-  "turn_right()", 
-  "move_forward()", 
-  "move_forward()", 
-  "turn_left()", 
-  "move_forward()", 
+  "move_forward()",
+  "move_forward()",
+  "move_forward()",
+  "move_forward()",
+  "turn_left()",
+  "move_forward()",
+  "move_forward()",
+  "move_forward()",
   "move_forward()"
 ];
 
