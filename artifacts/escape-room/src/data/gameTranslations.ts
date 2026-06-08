@@ -31,6 +31,11 @@ export const gameContent = {
       wools: { soft: "soft", rough: "rough", silky: "silky", thick: "thick" },
       hint_answer: "Fluffy=White/Soft/2yrs, Curly=Gray/Silky/3yrs, Spotty=Brown/Thick/1yr, Woolly=Black/Rough/4yrs",
     },
+    venus: {
+      question: "What animal is hiding in this image?",
+      options: ["Owl", "Snake", "Lizard", "Frog"],
+      correct: "Owl",
+    },
     hints: {
       jupiter: {
         small: "Look closely at the options and eliminate the obvious wrong ones.",
@@ -63,9 +68,9 @@ export const gameContent = {
         answer: "Fluffy=White/Soft/2yrs, Curly=Gray/Silky/3yrs, Spotty=Brown/Thick/1yr, Woolly=Black/Rough/4yrs",
       },
       venus: {
-        small: "Look carefully at colors, shapes, and counts of objects in both images.",
-        big: "One difference is near the top-left area of the image.",
-        answer: "The differences are at the top-left, bottom-right, and middle-right areas.",
+        small: "Think about the shape of the animal's body and its feathers.",
+        big: "This animal has a large round head and camouflage feathers.",
+        answer: "The correct answer is Owl.",
       },
     },
   },
@@ -101,6 +106,11 @@ export const gameContent = {
       wools: { soft: "רך", rough: "גס", silky: "משי", thick: "עבה" },
       hint_answer: "פרווה=לבן/רך/2 שנים, מתולתל=אפור/משי/3 שנים, מנוקד=חום/עבה/שנה, צמרמורת=שחור/גס/4 שנים",
     },
+    venus: {
+      question: "איזה חיה מסתתרת בתמונה?",
+      options: ["ינשוף", "נחש", "לטאה", "צפרדע"],
+      correct: "ינשוף",
+    },
     hints: {
       jupiter: {
         small: "הסתכל בקפידה על האפשרויות וסלק את הלא נכונות.",
@@ -133,9 +143,9 @@ export const gameContent = {
         answer: "פרווה=לבן/רך/2, מתולתל=אפור/משי/3, מנוקד=חום/עבה/1, צמרמורת=שחור/גס/4",
       },
       venus: {
-        small: "שים לב לצבעים, לצורות ולמספר העצמים בשתי התמונות.",
-        big: "הבדל אחד נמצא באזור השמאלי העליון.",
-        answer: "ההבדלים נמצאים בפינה השמאלית עליונה, הימנית תחתונה, וימנית אמצעית.",
+        small: "חשוב על צורת הגוף של החיה ועל נוצותיה.",
+        big: "לחיה הזו יש ראש גדול ועגול ונוצות הסוואה.",
+        answer: "התשובה הנכונה היא ינשוף.",
       },
     },
   },
@@ -171,6 +181,11 @@ export const gameContent = {
       wools: { soft: "ناعم", rough: "خشن", silky: "حريري", thick: "كثيف" },
       hint_answer: "فلافي=أبيض/ناعم/2، كيرلي=رمادي/حريري/3، سبوتي=بني/كثيف/1، وولي=أسود/خشن/4",
     },
+    venus: {
+      question: "ما الحيوان الذي يختبئ في الصورة؟",
+      options: ["بومة", "ثعبان", "سحلية", "ضفدع"],
+      correct: "بومة",
+    },
     hints: {
       jupiter: {
         small: "انظر بعناية إلى الخيارات وتخلص من الواضح الخطأ.",
@@ -203,9 +218,9 @@ export const gameContent = {
         answer: "فلافي=أبيض/ناعم/2، كيرلي=رمادي/حريري/3، سبوتي=بني/كثيف/1، وولي=أسود/خشن/4",
       },
       venus: {
-        small: "انتبه جيداً للألوان والأشكال وأعداد الأشياء.",
-        big: "أحد الاختلافات قريب من المنطقة العلوية اليسرى.",
-        answer: "الاختلافات موجودة في أعلى اليسار وأسفل اليمين ووسط اليمين.",
+        small: "فكر في شكل جسم الحيوان وريشه.",
+        big: "هذا الحيوان لديه رأس كبير ومستدير وريش تمويه.",
+        answer: "الإجابة الصحيحة هي البومة.",
       },
     },
   },
@@ -241,6 +256,11 @@ export const gameContent = {
       wools: { soft: "douce", rough: "rugueuse", silky: "soyeuse", thick: "épaisse" },
       hint_answer: "Fluffy=Blanc/Douce/2ans, Curly=Gris/Soyeuse/3ans, Spotty=Brun/Épaisse/1an, Woolly=Noir/Rugueuse/4ans",
     },
+    venus: {
+      question: "Quel animal se cache dans cette image ?",
+      options: ["Hibou", "Serpent", "Lézard", "Grenouille"],
+      correct: "Hibou",
+    },
     hints: {
       jupiter: {
         small: "Regardez attentivement les options et éliminez les évidement incorrectes.",
@@ -273,9 +293,9 @@ export const gameContent = {
         answer: "Fluffy=Blanc/Douce/2ans, Curly=Gris/Soyeuse/3ans, Spotty=Brun/Épaisse/1an, Woolly=Noir/Rugueuse/4ans",
       },
       venus: {
-        small: "Regardez attentivement les couleurs, formes et nombres d'objets.",
-        big: "Une différence se trouve près de la zone supérieure gauche.",
-        answer: "Les différences sont en haut à gauche, en bas à droite et au centre à droite.",
+        small: "Pensez à la forme du corps de l'animal et à ses plumes.",
+        big: "Cet animal a une grande tête ronde et des plumes de camouflage.",
+        answer: "La bonne réponse est Hibou.",
       },
     },
   },
@@ -311,6 +331,11 @@ export const gameContent = {
       wools: { soft: "mjuk", rough: "grov", silky: "sidenlen", thick: "tjock" },
       hint_answer: "Fluffy=Vit/Mjuk/2år, Curly=Grå/Sidenlen/3år, Spotty=Brun/Tjock/1år, Woolly=Svart/Grov/4år",
     },
+    venus: {
+      question: "Vilket djur gömmer sig i bilden?",
+      options: ["Uggla", "Orm", "Ödla", "Groda"],
+      correct: "Uggla",
+    },
     hints: {
       jupiter: {
         small: "Titta noga på alternativen och eliminera de uppenbara felaktiga.",
@@ -343,9 +368,9 @@ export const gameContent = {
         answer: "Fluffy=Vit/Mjuk/2år, Curly=Grå/Sidenlen/3år, Spotty=Brun/Tjock/1år, Woolly=Svart/Grov/4år",
       },
       venus: {
-        small: "Titta noga på färger, former och antal objekt i båda bilderna.",
-        big: "En skillnad finns nära det övre vänstra området.",
-        answer: "Skillnaderna finns uppe till vänster, nere till höger och i mitten till höger.",
+        small: "Tänk på djurets kroppsform och dess fjädrar.",
+        big: "Detta djur har ett stort runt huvud och kamouflagefjädrar.",
+        answer: "Rätt svar är Uggla.",
       },
     },
   },
@@ -381,6 +406,11 @@ export const gameContent = {
       wools: { soft: "柔らかい", rough: "粗い", silky: "絹のような", thick: "厚い" },
       hint_answer: "フラフィ=白/柔らかい/2歳, カーリー=灰色/絹のような/3歳, スポッティ=茶色/厚い/1歳, ウーリー=黒/粗い/4歳",
     },
+    venus: {
+      question: "この画像に隠れている動物は何ですか？",
+      options: ["フクロウ", "ヘビ", "トカゲ", "カエル"],
+      correct: "フクロウ",
+    },
     hints: {
       jupiter: {
         small: "選択肢をよく見て、明らかに間違っているものを消去してください。",
@@ -413,9 +443,9 @@ export const gameContent = {
         answer: "フラフィ=白/柔らかい/2歳, カーリー=灰色/絹のような/3歳, スポッティ=茶色/厚い/1歳, ウーリー=黒/粗い/4歳",
       },
       venus: {
-        small: "両方の画像の色、形、物体の数に注意して見てください。",
-        big: "一つの違いは左上のあたりにあります。",
-        answer: "違いは左上、右下、右中央の領域にあります。",
+        small: "動物の体の形と羽について考えてください。",
+        big: "この動物は大きな丸い頭と迷彩の羽を持っています。",
+        answer: "正解はフクロウです。",
       },
     },
   },
@@ -451,6 +481,11 @@ export const gameContent = {
       wools: { soft: "morbida", rough: "ruvida", silky: "setosa", thick: "spessa" },
       hint_answer: "Fluffy=Bianco/Morbida/2anni, Curly=Grigio/Setosa/3anni, Spotty=Marrone/Spessa/1anno, Woolly=Nero/Ruvida/4anni",
     },
+    venus: {
+      question: "Quale animale si nasconde in questa immagine?",
+      options: ["Gufo", "Serpente", "Lucertola", "Rana"],
+      correct: "Gufo",
+    },
     hints: {
       jupiter: {
         small: "Guarda attentamente le opzioni ed elimina quelle ovviamente errate.",
@@ -483,9 +518,9 @@ export const gameContent = {
         answer: "Fluffy=Bianco/Morbida/2anni, Curly=Grigio/Setosa/3anni, Spotty=Marrone/Spessa/1anno, Woolly=Nero/Ruvida/4anni",
       },
       venus: {
-        small: "Guarda attentamente colori, forme e numero di oggetti in entrambe le immagini.",
-        big: "Una differenza si trova vicino all'area in alto a sinistra.",
-        answer: "Le differenze sono in alto a sinistra, in basso a destra e al centro a destra.",
+        small: "Pensa alla forma del corpo dell'animale e alle sue piume.",
+        big: "Questo animale ha una grande testa rotonda e piume mimetiche.",
+        answer: "La risposta corretta è Gufo.",
       },
     },
   },
@@ -521,6 +556,11 @@ export const gameContent = {
       wools: { soft: "мягкая", rough: "грубая", silky: "шелковистая", thick: "толстая" },
       hint_answer: "Флаффи=Белый/Мягкая/2, Кёрли=Серый/Шелковистая/3, Спотти=Коричневый/Толстая/1, Вули=Чёрный/Грубая/4",
     },
+    venus: {
+      question: "Какое животное прячется на этом изображении?",
+      options: ["Сова", "Змея", "Ящерица", "Лягушка"],
+      correct: "Сова",
+    },
     hints: {
       jupiter: {
         small: "Внимательно посмотрите на варианты и исключите явно неправильные.",
@@ -553,9 +593,9 @@ export const gameContent = {
         answer: "Флаффи=Белый/Мягкая/2, Кёрли=Серый/Шелковистая/3, Спотти=Коричневый/Толстая/1, Вули=Чёрный/Грубая/4",
       },
       venus: {
-        small: "Внимательно смотрите на цвета, формы и количество объектов в обоих изображениях.",
-        big: "Одно отличие находится в верхней левой области.",
-        answer: "Отличия находятся вверху слева, внизу справа и в центре справа.",
+        small: "Подумайте о форме тела животного и его перьях.",
+        big: "У этого животного большая круглая голова и маскировочные перья.",
+        answer: "Правильный ответ — Сова.",
       },
     },
   },

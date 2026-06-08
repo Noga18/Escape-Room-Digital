@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { useLanguage } from "../../context/LanguageContext";
 import { useGame } from "../../context/GameContext";
+import { Button } from "@/components/ui/button";
 import { PlanetLayout } from "../../components/PlanetLayout";
 import { HintSystem } from "../../components/HintSystem";
 import { planetColors } from "../../data/gameData";
@@ -13,81 +14,90 @@ export default function VenusPage() {
   const { completePlanet } = useGame();
   const [, setLocation] = useLocation();
 
-  const [foundCount, setFoundCount] = useState(0);
+  const [selected, setSelected] = useState<string | null>(null);
   const [failedAttempts, setFailedAttempts] = useState(0);
-  const [diff1, setDiff1] = useState(false);
-  const [diff2, setDiff2] = useState(false);
-  const [diff3, setDiff3] = useState(false);
+  const [showError, setShowError] = useState(false);
 
-  const hints = getGameContent(language).hints.venus;
+  const content = getGameContent(language);
+  const venus = content.venus;
+  const hints = content.hints.venus;
 
-  const handleClickDiff = (diffNum: number) => {
-    let newCount = foundCount;
-    if (diffNum === 1 && !diff1) { setDiff1(true); newCount++; setFoundCount(newCount); }
-    if (diffNum === 2 && !diff2) { setDiff2(true); newCount++; setFoundCount(newCount); }
-    if (diffNum === 3 && !diff3) { setDiff3(true); newCount++; setFoundCount(newCount); }
+  const handleSelect = (animal: string) => {
+    setSelected(animal);
+    setShowError(false);
+  };
 
-    if (newCount === 3) {
-      setTimeout(() => {
-        completePlanet("venus");
-        setLocation("/solar-system");
-      }, 1500);
+  const handleSubmit = () => {
+    if (!selected) return;
+    if (selected === venus.correct) {
+      completePlanet("venus");
+      setLocation("/solar-system");
+    } else {
+      setFailedAttempts((prev) => prev + 1);
+      setShowError(true);
+      setSelected(null);
     }
   };
 
-  const handleMiss = () => {
-    setFailedAttempts(prev => prev + 1);
-  };
-
   return (
-    <PlanetLayout title={t("venus")} color={planetColors.venus} progress={(foundCount / 3) * 100}>
-      <p className="text-xl text-muted-foreground mb-4 text-center max-w-2xl">
+    <PlanetLayout title={t("venus")} color={planetColors.venus}>
+      <p className="text-sm text-muted-foreground mb-2 text-center max-w-2xl">
         {t("instructions_venus")}
       </p>
 
-      <div className="mb-4 text-2xl font-bold text-primary">
-        {t("venus_found")}: {foundCount} / 3
-      </div>
-
-      <div className="flex flex-col lg:flex-row gap-8 w-full max-w-6xl relative select-none">
-        <div className="flex-1 bg-background border border-border rounded-xl aspect-video relative overflow-hidden flex items-center justify-center text-muted-foreground">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1614935151651-0bea6508abb0?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-40 grayscale blur-sm" />
-          <span className="z-10 bg-black/80 px-4 py-2 rounded">{t("venus_original")}</span>
+      <div className="w-full max-w-2xl flex flex-col items-center gap-3">
+        {/* Image */}
+        <div className="w-full rounded-2xl border-2 border-primary/30 overflow-hidden aspect-[4/3] relative">
+          <img
+            src="/owl-camouflage.png"
+            alt="Camouflage"
+            className="w-full h-full object-cover"
+          />
         </div>
 
-        <div
-          className="flex-1 bg-background border border-border rounded-xl aspect-video relative overflow-hidden cursor-crosshair flex items-center justify-center"
-          onClick={handleMiss}
+        {/* Question */}
+        <h2 className="text-xl font-bold text-center">{venus.question}</h2>
+
+        {/* Options */}
+        <div className="grid grid-cols-2 gap-2 w-full">
+          {venus.options.map((animal) => (
+            <button
+              key={animal}
+              onClick={() => handleSelect(animal)}
+              className={`rounded-xl border-2 p-2 text-base font-bold transition-all ${
+                selected === animal
+                  ? "bg-primary border-primary text-primary-foreground"
+                  : "bg-card/40 border-primary/30 hover:border-primary hover:bg-primary/10"
+              }`}
+            >
+              {animal}
+            </button>
+          ))}
+        </div>
+
+        {/* Submit */}
+        <Button
+          data-testid="button-submit-venus"
+          size="lg"
+          className="w-full h-10 text-lg"
+          onClick={handleSubmit}
+          disabled={!selected}
         >
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1614935151651-0bea6508abb0?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-40 grayscale blur-sm pointer-events-none" />
-          <span className="z-10 bg-black/80 px-4 py-2 rounded pointer-events-none text-center text-sm">
-            {t("venus_altered")}
-          </span>
+          {t("submit")}
+        </Button>
 
-          <div
-            className="absolute top-[20%] left-[30%] w-16 h-16 rounded-full border-4 border-transparent hover:bg-white/10"
-            onClick={(e) => { e.stopPropagation(); handleClickDiff(1); }}
+        {/* Error message */}
+        {showError && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-destructive text-center text-lg"
           >
-            {diff1 && <div className="absolute inset-0 border-4 border-red-500 rounded-full scale-150 animate-pulse" />}
-          </div>
+            {t("incorrect")}
+          </motion.p>
+        )}
 
-          <div
-            className="absolute top-[60%] left-[70%] w-16 h-16 rounded-full border-4 border-transparent hover:bg-white/10"
-            onClick={(e) => { e.stopPropagation(); handleClickDiff(2); }}
-          >
-            {diff2 && <div className="absolute inset-0 border-4 border-red-500 rounded-full scale-150 animate-pulse" />}
-          </div>
-
-          <div
-            className="absolute top-[40%] right-[10%] w-16 h-16 rounded-full border-4 border-transparent hover:bg-white/10"
-            onClick={(e) => { e.stopPropagation(); handleClickDiff(3); }}
-          >
-            {diff3 && <div className="absolute inset-0 border-4 border-red-500 rounded-full scale-150 animate-pulse" />}
-          </div>
-        </div>
-      </div>
-
-      <div className="w-full max-w-2xl mt-8">
+        {/* Hint system */}
         <HintSystem
           attempts={failedAttempts}
           hints={{
