@@ -6,11 +6,14 @@ export const planetOrder: PlanetId[] = [
   'jupiter', 'saturn', 'mars', 'uranus', 'earth', 'neptune', 'venus', 'mercury'
 ];
 
+const GAME_DURATION = 40 * 60 * 1000; // 40 minutes in milliseconds
+
 interface GameState {
   completedPlanets: PlanetId[];
   unlockedPlanet: PlanetId;
   startTime: number;
   endTime: number | null;
+  timerEnd: number;
 }
 
 interface GameContextType {
@@ -18,6 +21,8 @@ interface GameContextType {
   completePlanet: (planet: PlanetId) => void;
   resetGame: () => void;
   getPlanetStatus: (planet: PlanetId) => 'locked' | 'unlocked' | 'completed';
+  getRemainingTime: () => number;
+  isTimeUp: () => boolean;
 }
 
 const initialState: GameState = {
@@ -25,6 +30,7 @@ const initialState: GameState = {
   unlockedPlanet: 'jupiter',
   startTime: Date.now(),
   endTime: null,
+  timerEnd: Date.now() + GAME_DURATION,
 };
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
@@ -34,7 +40,12 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     const saved = localStorage.getItem('spaceEscapeRoom_state');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        // Migrate old state: add timerEnd if missing
+        if (!parsed.timerEnd) {
+          return { ...parsed, timerEnd: Date.now() + GAME_DURATION };
+        }
+        return parsed;
       } catch (e) {
         return initialState;
       }
@@ -64,16 +75,27 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resetGame = () => {
-    setState({ ...initialState, startTime: Date.now() });
+    setState({ ...initialState, startTime: Date.now(), timerEnd: Date.now() + GAME_DURATION });
   };
 
   const getPlanetStatus = (planet: PlanetId): 'locked' | 'unlocked' | 'completed' => {
     if (state.completedPlanets.includes(planet)) return 'completed';
-    return 'unlocked';
+    const planetIdx = planetOrder.indexOf(planet);
+    const unlockedIdx = planetOrder.indexOf(state.unlockedPlanet);
+    if (planetIdx === unlockedIdx) return 'unlocked';
+    return 'locked';
+  };
+
+  const getRemainingTime = () => {
+    return Math.max(0, state.timerEnd - Date.now());
+  };
+
+  const isTimeUp = () => {
+    return Date.now() >= state.timerEnd;
   };
 
   return (
-    <GameContext.Provider value={{ state, completePlanet, resetGame, getPlanetStatus }}>
+    <GameContext.Provider value={{ state, completePlanet, resetGame, getPlanetStatus, getRemainingTime, isTimeUp }}>
       {children}
     </GameContext.Provider>
   );

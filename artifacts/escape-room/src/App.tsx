@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { GameProvider } from "./context/GameContext";
 import { LanguageProvider } from "./context/LanguageContext";
+import { GameTimer } from "./components/GameTimer";
 
 import IntroPage from "./pages/IntroPage";
 import SolarSystemPage from "./pages/SolarSystemPage";
@@ -46,6 +47,7 @@ function App() {
         <LanguageProvider>
           <GameProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <GameTimer />
               <Router />
             </WouterRouter>
             <Toaster />
