@@ -60,9 +60,12 @@ export default function SaturnPage() {
         </div>
 
         <div className="flex-1 flex flex-col items-center justify-center bg-card/60 p-8 rounded-2xl border border-border">
-          <div className="text-5xl tracking-widest text-primary-foreground font-mono mb-8 py-6 px-12 bg-black/40 rounded-xl w-full text-center overflow-x-auto whitespace-nowrap">
-            {challenge.morse}
-          </div>
+          <img
+            src="/morse-message.png"
+            alt="Morse Code Message"
+            className="w-full h-auto rounded-xl mb-8"
+            draggable={false}
+          />
 
           <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4">
             <Input
