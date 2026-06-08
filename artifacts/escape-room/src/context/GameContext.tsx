@@ -69,8 +69,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 
   const getPlanetStatus = (planet: PlanetId): 'locked' | 'unlocked' | 'completed' => {
     if (state.completedPlanets.includes(planet)) return 'completed';
-    if (state.unlockedPlanet === planet) return 'unlocked';
-    return 'locked';
+    return 'unlocked';
   };
 
   return (
