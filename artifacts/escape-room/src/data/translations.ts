@@ -1,6 +1,7 @@
 export const translations = {
   en: {
     start: "Start Adventure",
+    game_title: "Tech Escape Room",
     language: "Language",
     mission: "Your mission: travel through the 8 planets of our solar system to recover the scattered parts of our robot. Each planet holds a challenge — solve it to claim the robot part!",
     parts_found: "parts found",
@@ -62,9 +63,11 @@ export const translations = {
     system_online: "SYSTEM ONLINE",
   },
   he: {
-    start: "התחל הרפתקה",
+    start: "התחל משחק",
+    game_title: "חדר בריחה טכנולוגי",
     language: "שפה",
-    mission: "המשימה שלך: סע דרך 8 כוכבי הלכת של מערכת השמש שלנו כדי למצוא את החלקים המפוזרים של הרובוט שלנו. כל כוכב לכת מכיל אתגר — פתור אותו כדי לזכות בחלק של הרובוט!",
+    mission: "גבהרת הרובוטיקה גלקסיה 5987 מזמינה אתכם לחוות עולם מרתק של מדע וטכנולוגיה דרך ארבעה חדרים מרתקים ומעניינים!",
+
     parts_found: "חלקים נמצאו",
     planets: "כוכבי לכת",
     hint: "רמז",
@@ -125,8 +128,10 @@ export const translations = {
   },
   ar: {
     start: "ابدأ المغامرة",
+    game_title: "غرفة هروب تكنولوجيا",
     language: "اللغة",
     mission: "مهمتك: سافر عبر الكواكب الثمانية في نظامنا الشمسي لاستعادة أجزاء الروبوت المتناثرة. كل كوكب يحمل تحديًا — حله للمطالبة بجزء الروبوت!",
+
     parts_found: "أجزاء وجدت",
     planets: "الكواكب",
     hint: "تلميح",
@@ -187,8 +192,10 @@ export const translations = {
   },
   fr: {
     start: "Commencer l'Aventure",
+    game_title: "Escape Room Technologique",
     language: "Langue",
     mission: "Votre mission : voyager à travers les 8 planètes de notre système solaire pour récupérer les pièces dispersées de notre robot. Chaque planète recèle un défi — résolvez-le pour obtenir la pièce du robot !",
+
     parts_found: "pièces trouvées",
     planets: "Planètes",
     hint: "Indice",
@@ -249,8 +256,10 @@ export const translations = {
   },
   sv: {
     start: "Börja Äventyret",
+    game_title: "Teknologiskt Escape Room",
     language: "Språk",
     mission: "Ditt uppdrag: res genom de 8 planeterna i vårt solsystem för att återställa de utspridda delarna av vår robot. Varje planet har en utmaning — lös den för att få robotdelen!",
+
     parts_found: "delar hittade",
     planets: "Planeter",
     hint: "Tips",
@@ -311,6 +320,7 @@ export const translations = {
   },
   ja: {
     start: "冒険を始める",
+    game_title: "テクノロジー脱出ルーム",
     language: "言語",
     mission: "あなたの任務：私たちの太陽系の8つの惑星を旅して、散らばったロボットの部品を回収すること。各惑星には課題があります—それを解決してロボットの部品を手に入れましょう！",
     parts_found: "見つけた部品",
@@ -373,6 +383,7 @@ export const translations = {
   },
   it: {
     start: "Inizia l'Avventura",
+    game_title: "Escape Room Tecnologico",
     language: "Lingua",
     mission: "La tua missione: viaggia attraverso gli 8 pianeti del nostro sistema solare per recuperare le parti sparse del nostro robot. Ogni pianeta nasconde una sfida: risolvila per ottenere la parte del robot!",
     parts_found: "parti trovate",
@@ -435,6 +446,7 @@ export const translations = {
   },
   ru: {
     start: "Начать приключение",
+    game_title: "Технологический Квест-комната",
     language: "Язык",
     mission: "Ваша миссия: путешествовать по 8 планетам нашей солнечной системы, чтобы собрать разбросанные детали нашего робота. На каждой планете есть испытание — решите его, чтобы получить деталь робота!",
     parts_found: "деталей найдено",
