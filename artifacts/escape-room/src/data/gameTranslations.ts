@@ -56,6 +56,18 @@ export const gameContent = {
         options: ["Spider", "Beetle", "Moth", "Crab"],
         correct: "Spider",
       },
+      {
+        question: "What animal is hiding in this image?",
+        image: "/frog-camouflage.png",
+        options: ["Flounder", "Stingray", "Ray", "Sandfish"],
+        correct: "Flounder",
+      },
+      {
+        question: "What animal is hiding in this image?",
+        image: "/leopard-camouflage.png",
+        options: ["Snow Leopard", "Cheetah", "Leopard", "Lynx"],
+        correct: "Snow Leopard",
+      },
     ],
     hints: {
       jupiter: {
@@ -151,6 +163,18 @@ export const gameContent = {
         image: "/spider-camouflage.png",
         options: ["עכביש", "חיפושית", "עש", "סרטן"],
         correct: "עכביש",
+      },
+      {
+        question: "איזה חיה מסתתרת בתמונה?",
+        image: "/frog-camouflage.png",
+        options: ["דג שטוח", "טחן", "טווח", "דג חול"],
+        correct: "דג שטוח",
+      },
+      {
+        question: "איזה חיה מסתתרת בתמונה?",
+        image: "/leopard-camouflage.png",
+        options: ["נמר שלג", "גחון", "נמר", "הדא"],
+        correct: "נמר שלג",
       },
     ],
     hints: {
@@ -248,6 +272,18 @@ export const gameContent = {
         options: ["عنكبوت", "خنفساء", "عثة", "سرطان"],
         correct: "عنكبوت",
       },
+      {
+        question: "ما الحيوان الذي يختبئ في الصورة؟",
+        image: "/frog-camouflage.png",
+        options: ["سمك شفاف", "لخاخ", "شفنين", "سمك رمل"],
+        correct: "سمك شفاف",
+      },
+      {
+        question: "ما الحيوان الذي يختبئ في الصورة؟",
+        image: "/leopard-camouflage.png",
+        options: ["نمر الثلوج", "فهد", "نمر", "وشق"],
+        correct: "نمر الثلوج",
+      },
     ],
     hints: {
       jupiter: {
@@ -343,6 +379,18 @@ export const gameContent = {
         image: "/spider-camouflage.png",
         options: ["Araignée", "Coléoptère", "Mite", "Crabe"],
         correct: "Araignée",
+      },
+      {
+        question: "Quel animal se cache dans cette image ?",
+        image: "/frog-camouflage.png",
+        options: ["Flétan", "Raie", "Pastenague", "Poisson-sable"],
+        correct: "Flétan",
+      },
+      {
+        question: "Quel animal se cache dans cette image ?",
+        image: "/leopard-camouflage.png",
+        options: ["Léopard des neiges", "Guépard", "Léopard", "Lynx"],
+        correct: "Léopard des neiges",
       },
     ],
     hints: {
@@ -440,6 +488,18 @@ export const gameContent = {
         options: ["Spindel", "Skalbagge", "Mal", "Krabba"],
         correct: "Spindel",
       },
+      {
+        question: "Vilket djur gömmer sig i bilden?",
+        image: "/frog-camouflage.png",
+        options: ["Flundra", "Rocka", "Spjutrocka", "Sandfisk"],
+        correct: "Flundra",
+      },
+      {
+        question: "Vilket djur gömmer sig i bilden?",
+        image: "/leopard-camouflage.png",
+        options: ["Snöleopard", "Gepard", "Leopard", "Lo"],
+        correct: "Snöleopard",
+      },
     ],
     hints: {
       jupiter: {
@@ -535,6 +595,18 @@ export const gameContent = {
         image: "/spider-camouflage.png",
         options: ["蜘蛛", "甲虫", "蛾", "カニ"],
         correct: "蜘蛛",
+      },
+      {
+        question: "この画像に隠れている動物は何ですか？",
+        image: "/frog-camouflage.png",
+        options: ["ヒラメ", "エイ", "スティングレイ", "サンドフィッシュ"],
+        correct: "ヒラメ",
+      },
+      {
+        question: "この画像に隠れている動物は何ですか？",
+        image: "/leopard-camouflage.png",
+        options: ["ユキヒョウ", "チーター", "ヒョウ", "オオヤマネコ"],
+        correct: "ユキヒョウ",
       },
     ],
     hints: {
@@ -632,6 +704,18 @@ export const gameContent = {
         options: ["Ragno", "Coleottero", "Falena", "Granchio"],
         correct: "Ragno",
       },
+      {
+        question: "Quale animale si nasconde in questa immagine?",
+        image: "/frog-camouflage.png",
+        options: ["Passera", "Razza", "Trigone", "Pesce sabbia"],
+        correct: "Passera",
+      },
+      {
+        question: "Quale animale si nasconde in questa immagine?",
+        image: "/leopard-camouflage.png",
+        options: ["Leopardo delle nevi", "Ghepardo", "Leopardo", "Lince"],
+        correct: "Leopardo delle nevi",
+      },
     ],
     hints: {
       jupiter: {
@@ -727,6 +811,18 @@ export const gameContent = {
         image: "/spider-camouflage.png",
         options: ["Паук", "Жук", "Мотылёк", "Краб"],
         correct: "Паук",
+      },
+      {
+        question: "Какое животное прячется на этом изображении?",
+        image: "/frog-camouflage.png",
+        options: ["Камбала", "Скат", "Хвостокол", "Песчаная рыба"],
+        correct: "Камбала",
+      },
+      {
+        question: "Какое животное прячется на этом изображении?",
+        image: "/leopard-camouflage.png",
+        options: ["Снежный барс", "Гепард", "Леопард", "Рысь"],
+        correct: "Снежный барс",
       },
     ],
     hints: {
