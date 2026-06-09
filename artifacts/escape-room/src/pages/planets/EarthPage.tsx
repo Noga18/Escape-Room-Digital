@@ -39,6 +39,10 @@ export default function EarthPage() {
   const [girlDir, setGirlDir] = useState(2); // starts facing down
   const [errorCell, setErrorCell] = useState<{x:number,y:number}|null>(null);
   const [success, setSuccess] = useState(false);
+  const [trail, setTrail] = useState<{x:number,y:number}[]>([startPos]);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [totalSteps, setTotalSteps] = useState(0);
+  const [stepStatus, setStepStatus] = useState<string>("");
 
   const abortRef = useRef(false);
   const hints = getGameContent(language).hints.earth;
@@ -51,20 +55,25 @@ export default function EarthPage() {
     setIsRunning(true);
     setSuccess(false);
     setErrorCell(null);
+    setTrail([startPos]);
     abortRef.current = false;
 
     const commands = code.split('\n').map(c => c.trim()).filter(Boolean);
     let pos = { ...startPos };
     let dir = 2; // start facing down
+    const currentTrail = [{ ...startPos }];
 
     setGirlPos(pos);
     setGirlDir(dir);
-
-    const isCorrect = commands.join('') === earthSolution.join('');
+    setTotalSteps(commands.length);
+    setCurrentStep(0);
+    setStepStatus("");
 
     for (let i = 0; i < commands.length; i++) {
       if (abortRef.current) break;
       const cmd = commands[i];
+      setCurrentStep(i + 1);
+      setStepStatus(cmd);
 
       if (cmd === 'turn_left()') {
         dir = (dir + 3) % 4;
@@ -81,10 +90,12 @@ export default function EarthPage() {
         if (!inBounds(newX, newY)) {
           // Hit the boundary
           setErrorCell({ x: pos.x, y: pos.y });
+          setStepStatus("❌ " + cmd + " - Out of bounds!");
           await new Promise(r => setTimeout(r, 600));
           setFailedAttempts(prev => prev + 1);
           setGirlPos(startPos);
           setGirlDir(2);
+          setTrail([startPos]);
           setIsRunning(false);
           return;
         }
@@ -92,25 +103,31 @@ export default function EarthPage() {
         if (isWall(newX, newY)) {
           // Hit a wall
           setErrorCell({ x: newX, y: newY });
+          setStepStatus("❌ " + cmd + " - Wall hit!");
           await new Promise(r => setTimeout(r, 600));
           setFailedAttempts(prev => prev + 1);
           setGirlPos(startPos);
           setGirlDir(2);
+          setTrail([startPos]);
           setIsRunning(false);
           return;
         }
 
         pos = { x: newX, y: newY };
+        currentTrail.push({ ...pos });
         setGirlPos(pos);
+        setTrail([...currentTrail]);
         await new Promise(r => setTimeout(r, 500));
       } else {
         // Unknown command
+        setStepStatus("❌ " + cmd + " - Unknown command");
         await new Promise(r => setTimeout(r, 300));
       }
     }
 
     // Check if reached the end
     if (pos.x === endPos.x && pos.y === endPos.y) {
+      setStepStatus("✅ Success! Goal reached!");
       setSuccess(true);
       setTimeout(() => {
         setIsRunning(false);
@@ -118,6 +135,7 @@ export default function EarthPage() {
         setLocation("/solar-system");
       }, 1500);
     } else {
+      setStepStatus("❌ Incomplete - Did not reach the goal");
       setFailedAttempts(prev => prev + 1);
       setGirlPos(startPos);
       setGirlDir(2);
@@ -132,6 +150,7 @@ export default function EarthPage() {
     setGirlDir(2);
     setErrorCell(null);
     setSuccess(false);
+    setTrail([startPos]);
   };
 
   return (
@@ -182,6 +201,32 @@ export default function EarthPage() {
         </div>
 
         <div className="flex-1 flex flex-col items-center justify-center bg-card/40 p-8 rounded-2xl border border-border">
+          {/* Step progress indicator */}
+          {isRunning && (
+            <div className="w-full mb-4 bg-card p-3 rounded-xl border border-border">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-muted-foreground">Step {currentStep} of {totalSteps}</span>
+                <div className="flex-1 mx-3 h-2 bg-background rounded-full overflow-hidden">
+                  <motion.div
+                    className="h-full bg-primary"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${(currentStep / totalSteps) * 100}%` }}
+                    transition={{ duration: 0.3 }}
+                  />
+                </div>
+              </div>
+              <div className="text-sm font-mono text-primary truncate">{stepStatus}</div>
+            </div>
+          )}
+          {!isRunning && stepStatus && (
+            <div className={`w-full mb-4 p-3 rounded-xl border text-center ${
+              stepStatus.includes('✅') 
+                ? 'bg-green-500/10 border-green-500/30 text-green-500' 
+                : 'bg-red-500/10 border-red-500/30 text-red-500'
+            }`}>
+              <div className="text-sm font-medium">{stepStatus}</div>
+            </div>
+          )}
           <div
             className="grid gap-1 bg-border p-1 rounded-lg"
             style={{
@@ -197,6 +242,8 @@ export default function EarthPage() {
               const hasGirl = girlPos.x === x && girlPos.y === y;
               const isWallCell = isWall(x, y);
               const isError = errorCell && errorCell.x === x && errorCell.y === y;
+              const isOnTrail = trail.some((t) => t.x === x && t.y === y);
+              const isCurrentPos = girlPos.x === x && girlPos.y === y;
 
               return (
                 <div
@@ -204,8 +251,13 @@ export default function EarthPage() {
                   className={`w-12 h-12 md:w-16 md:h-16 flex items-center justify-center rounded-sm relative
                     ${isWallCell ? 'bg-primary/20' : 'bg-background'}
                     ${isError ? 'bg-red-500/30 border border-red-500' : ''}
+                    ${isOnTrail && !isCurrentPos ? 'bg-primary/10' : ''}
                   `}
                 >
+                  {/* Trail dot */}
+                  {isOnTrail && !hasGirl && (
+                    <div className="w-3 h-3 rounded-full bg-primary/50 absolute" />
+                  )}
                   {isStart && !hasGirl && <span className="text-xs text-muted-foreground">S</span>}
                   {isEnd && !hasGirl && <span className="text-xs text-green-500 font-bold">E</span>}
                   {hasGirl && (
