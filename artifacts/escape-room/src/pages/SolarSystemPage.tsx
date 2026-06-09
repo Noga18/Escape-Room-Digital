@@ -10,6 +10,11 @@ const planetImages: Record<string, string> = {
   mercury: "/planet-mercury.png",
   venus: "/planet-venus.png",
   earth: "/planet-earth.png",
+  mars: "/planet-mars.png",
+  jupiter: "/planet-jupiter.png",
+  saturn: "/planet-saturn.png",
+  uranus: "/planet-uranus.png",
+  neptune: "/planet-neptune.png",
 };
 
 export default function SolarSystemPage() {
