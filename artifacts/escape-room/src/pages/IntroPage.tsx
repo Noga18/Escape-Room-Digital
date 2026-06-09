@@ -4,7 +4,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Play } from "lucide-react";
-import galaxiaLogo from "@assets/Screenshot_2025-09-24_110636_1781006257474.png";
+const galaxiaLogo = "/galaxia-logo.png";
 
 const languageLabels: Record<Language, string> = {
   he: "עברית",
@@ -37,7 +37,7 @@ export default function IntroPage() {
           src={galaxiaLogo} 
           alt="Galaxia" 
           className="h-20 w-auto"
-          style={{ filter: 'invert(1) brightness(1.5) drop-shadow(0 0 12px rgba(255,255,255,0.4))' }}
+          style={{ filter: 'brightness(0) invert(1) drop-shadow(0 0 12px rgba(255,255,255,0.4))' }}
         />
       </motion.div>
 
