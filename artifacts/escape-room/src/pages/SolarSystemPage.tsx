@@ -6,6 +6,10 @@ import { motion } from "framer-motion";
 import { Check, Lock } from "lucide-react";
 import { planetColors } from "../data/gameData";
 
+const planetImages: Record<string, string> = {
+  mercury: "/planet-mercury.png",
+};
+
 export default function SolarSystemPage() {
   const { t } = useLanguage();
   const { state, getPlanetStatus } = useGame();
@@ -39,12 +43,19 @@ export default function SolarSystemPage() {
             >
               <motion.div
                 whileHover={!isLocked ? { scale: 1.1 } : {}}
-                className="relative w-32 h-32 rounded-full flex items-center justify-center planet-card"
+                className="relative w-32 h-32 rounded-full flex items-center justify-center planet-card overflow-hidden"
                 style={{
-                  background: `radial-gradient(circle at 30% 30%, ${color}, #000)`,
+                  background: planetImages[planetId] ? "transparent" : `radial-gradient(circle at 30% 30%, ${color}, #000)`,
                   boxShadow: isLocked ? "none" : `0 0 30px ${color}80`
                 }}
               >
+                {planetImages[planetId] && (
+                  <img 
+                    src={planetImages[planetId]} 
+                    alt={planetId}
+                    className="w-full h-full object-cover"
+                  />
+                )}
                 {isCompleted && (
                   <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center">
                     <Check className="w-16 h-16 text-green-500 drop-shadow-[0_0_8px_rgba(34,197,94,1)]" />
