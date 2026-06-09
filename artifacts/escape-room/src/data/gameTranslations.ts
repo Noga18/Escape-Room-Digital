@@ -50,6 +50,12 @@ export const gameContent = {
         options: ["Leaf Insect", "Grasshopper", "Stick Insect", "Mantis"],
         correct: "Leaf Insect",
       },
+      {
+        question: "What animal is hiding in this image?",
+        image: "/spider-camouflage.png",
+        options: ["Spider", "Beetle", "Moth", "Crab"],
+        correct: "Spider",
+      },
     ],
     hints: {
       jupiter: {
@@ -139,6 +145,12 @@ export const gameContent = {
         image: "/leaf-insect-camouflage.png",
         options: ["חיפושית עלה", "חגב", "מקלונית", "ציקדה"],
         correct: "חיפושית עלה",
+      },
+      {
+        question: "איזה חיה מסתתרת בתמונה?",
+        image: "/spider-camouflage.png",
+        options: ["עכביש", "חיפושית", "עש", "סרטן"],
+        correct: "עכביש",
       },
     ],
     hints: {
@@ -230,6 +242,12 @@ export const gameContent = {
         options: ["حشرة الورقة", "جندب", "حشرة العصا", "فرس النبي"],
         correct: "حشرة الورقة",
       },
+      {
+        question: "ما الحيوان الذي يختبئ في الصورة؟",
+        image: "/spider-camouflage.png",
+        options: ["عنكبوت", "خنفساء", "عثة", "سرطان"],
+        correct: "عنكبوت",
+      },
     ],
     hints: {
       jupiter: {
@@ -319,6 +337,12 @@ export const gameContent = {
         image: "/leaf-insect-camouflage.png",
         options: ["Phyllie", "Sauterelle", "Phasme", "Mante religieuse"],
         correct: "Phyllie",
+      },
+      {
+        question: "Quel animal se cache dans cette image ?",
+        image: "/spider-camouflage.png",
+        options: ["Araignée", "Coléoptère", "Mite", "Crabe"],
+        correct: "Araignée",
       },
     ],
     hints: {
@@ -410,6 +434,12 @@ export const gameContent = {
         options: ["Bladinsekt", "Gräshoppa", "Spökskräcka", "Bönsyrsa"],
         correct: "Bladinsekt",
       },
+      {
+        question: "Vilket djur gömmer sig i bilden?",
+        image: "/spider-camouflage.png",
+        options: ["Spindel", "Skalbagge", "Mal", "Krabba"],
+        correct: "Spindel",
+      },
     ],
     hints: {
       jupiter: {
@@ -499,6 +529,12 @@ export const gameContent = {
         image: "/leaf-insect-camouflage.png",
         options: ["コノハムシ", "バッタ", "ナナフシ", "カマキリ"],
         correct: "コノハムシ",
+      },
+      {
+        question: "この画像に隠れている動物は何ですか？",
+        image: "/spider-camouflage.png",
+        options: ["蜘蛛", "甲虫", "蛾", "カニ"],
+        correct: "蜘蛛",
       },
     ],
     hints: {
@@ -590,6 +626,12 @@ export const gameContent = {
         options: ["Insetto-foglia", "Cavalletta", "Insetto-stecco", "Mantide religiosa"],
         correct: "Insetto-foglia",
       },
+      {
+        question: "Quale animale si nasconde in questa immagine?",
+        image: "/spider-camouflage.png",
+        options: ["Ragno", "Coleottero", "Falena", "Granchio"],
+        correct: "Ragno",
+      },
     ],
     hints: {
       jupiter: {
@@ -679,6 +721,12 @@ export const gameContent = {
         image: "/leaf-insect-camouflage.png",
         options: ["Листовидка", "Кузнечик", "Палочник", "Богомол"],
         correct: "Листовидка",
+      },
+      {
+        question: "Какое животное прячется на этом изображении?",
+        image: "/spider-camouflage.png",
+        options: ["Паук", "Жук", "Мотылёк", "Краб"],
+        correct: "Паук",
       },
     ],
     hints: {
