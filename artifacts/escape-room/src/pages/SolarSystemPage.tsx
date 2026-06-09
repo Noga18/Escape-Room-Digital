@@ -9,6 +9,7 @@ import { planetColors } from "../data/gameData";
 const planetImages: Record<string, string> = {
   mercury: "/planet-mercury.png",
   venus: "/planet-venus.png",
+  earth: "/planet-earth.png",
 };
 
 export default function SolarSystemPage() {
