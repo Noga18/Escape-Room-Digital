@@ -68,8 +68,8 @@ export const gameContent = {
       {
         question: "What animal is hiding in this image?",
         image: "/leopard-camouflage.png",
-        options: ["Snow Leopard", "Cheetah", "Leopard", "Lynx"],
-        correct: "Snow Leopard",
+        options: ["Leopard", "Cheetah", "Snow Leopard", "Lynx"],
+        correct: "Leopard",
       },
       {
         question: "What animal is hiding in this image?",
@@ -185,8 +185,8 @@ export const gameContent = {
       {
         question: "איזה חיה מסתתרת בתמונה?",
         image: "/leopard-camouflage.png",
-        options: ["נמר שלג", "גחון", "נמר", "הדא"],
-        correct: "נמר שלג",
+        options: ["נמר", "גחון", "נמר שלג", "הדא"],
+        correct: "נמר",
       },
       {
         question: "איזה חיה מסתתרת בתמונה?",
@@ -302,8 +302,8 @@ export const gameContent = {
       {
         question: "ما الحيوان الذي يختبئ في الصورة؟",
         image: "/leopard-camouflage.png",
-        options: ["نمر الثلوج", "فهد", "نمر", "وشق"],
-        correct: "نمر الثلوج",
+        options: ["نمر", "فهد", "نمر الثلوج", "وشق"],
+        correct: "نمر",
       },
       {
         question: "ما الحيوان الذي يختبئ في الصورة؟",
@@ -419,8 +419,8 @@ export const gameContent = {
       {
         question: "Quel animal se cache dans cette image ?",
         image: "/leopard-camouflage.png",
-        options: ["Léopard des neiges", "Guépard", "Léopard", "Lynx"],
-        correct: "Léopard des neiges",
+        options: ["Léopard", "Guépard", "Léopard des neiges", "Lynx"],
+        correct: "Léopard",
       },
       {
         question: "Quel animal se cache dans cette image ?",
@@ -536,8 +536,8 @@ export const gameContent = {
       {
         question: "Vilket djur gömmer sig i bilden?",
         image: "/leopard-camouflage.png",
-        options: ["Snöleopard", "Gepard", "Leopard", "Lo"],
-        correct: "Snöleopard",
+        options: ["Leopard", "Gepard", "Snöleopard", "Lo"],
+        correct: "Leopard",
       },
       {
         question: "Vilket djur gömmer sig i bilden?",
@@ -653,8 +653,8 @@ export const gameContent = {
       {
         question: "この画像に隠れている動物は何ですか？",
         image: "/leopard-camouflage.png",
-        options: ["ユキヒョウ", "チーター", "ヒョウ", "オオヤマネコ"],
-        correct: "ユキヒョウ",
+        options: ["ヒョウ", "チーター", "ユキヒョウ", "オオヤマネコ"],
+        correct: "ヒョウ",
       },
       {
         question: "この画像に隠れている動物は何ですか？",
@@ -770,8 +770,8 @@ export const gameContent = {
       {
         question: "Quale animale si nasconde in questa immagine?",
         image: "/leopard-camouflage.png",
-        options: ["Leopardo delle nevi", "Ghepardo", "Leopardo", "Lince"],
-        correct: "Leopardo delle nevi",
+        options: ["Leopardo", "Ghepardo", "Leopardo delle nevi", "Lince"],
+        correct: "Leopardo",
       },
       {
         question: "Quale animale si nasconde in questa immagine?",
@@ -887,8 +887,8 @@ export const gameContent = {
       {
         question: "Какое животное прячется на этом изображении?",
         image: "/leopard-camouflage.png",
-        options: ["Снежный барс", "Гепард", "Леопард", "Рысь"],
-        correct: "Снежный барс",
+        options: ["Леопард", "Гепард", "Снежный барс", "Рысь"],
+        correct: "Леопард",
       },
       {
         question: "Какое животное прячется на этом изображении?",
