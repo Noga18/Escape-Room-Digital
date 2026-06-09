@@ -8,6 +8,7 @@ import { HintSystem } from "../../components/HintSystem";
 import { marsRounds, planetColors } from "../../data/gameData";
 import { getGameContent } from "../../data/gameTranslations";
 import { motion } from "framer-motion";
+import { Check, X } from "lucide-react";
 
 interface ElementItem {
   s: string;
@@ -28,6 +29,7 @@ export default function MarsPage() {
   const [draggedItem, setDraggedItem] = useState<ElementItem | null>(null);
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [hoveredSlot, setHoveredSlot] = useState<number | null>(null);
+  const [slotStatus, setSlotStatus] = useState<("correct" | "wrong" | null)[]>([]);
 
   const round = marsRounds[currentR];
   const progress = (currentR / marsRounds.length) * 100;
@@ -40,6 +42,7 @@ export default function MarsPage() {
     setPhase("memorize");
     setTimeLeft(round.time);
     setGrid(new Array(totalSlots).fill(null));
+    setSlotStatus(new Array(totalSlots).fill(null));
     setPool([...round.elements].sort(() => Math.random() - 0.5));
     setFailedAttempts(0);
     setDraggedItem(null);
@@ -71,12 +74,15 @@ export default function MarsPage() {
   const handleSlotDrop = (slotIndex: number) => {
     if (!draggedItem) return;
     const newGrid = [...grid];
+    const newSlotStatus = [...slotStatus];
     // If slot already has an item, return it to pool
     if (newGrid[slotIndex]) {
       setPool((prev) => [...prev, newGrid[slotIndex]!]);
     }
     newGrid[slotIndex] = draggedItem;
+    newSlotStatus[slotIndex] = null; // reset status on new drop
     setGrid(newGrid);
+    setSlotStatus(newSlotStatus);
     setPool((prev) => prev.filter((p) => p.s !== draggedItem.s));
     setDraggedItem(null);
     setHoveredSlot(null);
@@ -87,23 +93,26 @@ export default function MarsPage() {
     if (item) {
       setPool((prev) => [...prev, item]);
       const newGrid = [...grid];
+      const newSlotStatus = [...slotStatus];
       newGrid[slotIndex] = null;
+      newSlotStatus[slotIndex] = null;
       setGrid(newGrid);
+      setSlotStatus(newSlotStatus);
     }
   };
 
   const handlePoolItemClick = (item: ElementItem) => {
-    // Find first empty slot
-    const emptySlot = grid.findIndex((slot) => slot === null);
-    if (emptySlot !== -1) {
-      const newGrid = [...grid];
-      newGrid[emptySlot] = item;
-      setGrid(newGrid);
-      setPool((prev) => prev.filter((p) => p.s !== item.s));
-    }
+    // No auto-place — clicking pool items does nothing
+    // User must drag to place
   };
 
   const checkOrder = () => {
+    const newSlotStatus = grid.map((item, i) => {
+      if (!item) return null;
+      return item.s === round.elements[i].s ? "correct" : "wrong";
+    });
+    setSlotStatus(newSlotStatus);
+
     const isCorrect = grid.every((item, i) => item && item.s === round.elements[i].s);
     if (isCorrect) {
       setFailedAttempts(0);
@@ -172,12 +181,16 @@ export default function MarsPage() {
                 {grid.map((slot, i) => (
                   <div
                     key={i}
-                    className={`rounded-xl border-2 border-dashed p-2 flex flex-col items-center justify-center transition-all ${
-                      slot
-                        ? "bg-primary/30 border-primary cursor-pointer hover:bg-primary/40"
-                        : hoveredSlot === i
-                          ? "bg-primary/10 border-primary"
-                          : "bg-card/30 border-primary/30"
+                    className={`rounded-xl border-2 border-dashed p-2 flex flex-col items-center justify-center transition-all relative ${
+                      slotStatus[i] === "correct"
+                        ? "bg-green-500/20 border-green-500"
+                        : slotStatus[i] === "wrong"
+                          ? "bg-red-500/20 border-red-500"
+                          : slot
+                            ? "bg-primary/30 border-primary cursor-pointer hover:bg-primary/40"
+                            : hoveredSlot === i
+                              ? "bg-primary/10 border-primary"
+                              : "bg-card/30 border-primary/30"
                     }`}
                     onClick={() => slot && handleSlotClick(i)}
                     onDragOver={(e) => {
@@ -194,6 +207,24 @@ export default function MarsPage() {
                       <>
                         <span className="text-xl font-bold">{slot.s}</span>
                         <span className="text-xs text-muted-foreground">{slot.n}</span>
+                        {slotStatus[i] === "correct" && (
+                          <motion.div
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            className="absolute top-1 right-1"
+                          >
+                            <Check className="w-5 h-5 text-green-500" />
+                          </motion.div>
+                        )}
+                        {slotStatus[i] === "wrong" && (
+                          <motion.div
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            className="absolute top-1 right-1"
+                          >
+                            <X className="w-5 h-5 text-red-500" />
+                          </motion.div>
+                        )}
                       </>
                     ) : (
                       <span className="text-xl text-muted-foreground/50">+</span>
@@ -215,7 +246,6 @@ export default function MarsPage() {
                     draggable
                     onDragStart={() => handleDragStart(el)}
                     onDragEnd={handleDragEnd}
-                    onClick={() => handlePoolItemClick(el)}
                     className="cursor-grab active:cursor-grabbing bg-card border-2 border-dashed border-primary/50 hover:border-primary rounded-xl p-2 w-16 h-16 flex flex-col items-center justify-center hover:bg-primary/5 transition-colors"
                   >
                     <span className="text-xl font-bold">{el.s}</span>
