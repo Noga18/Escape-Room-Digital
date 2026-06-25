@@ -273,6 +273,7 @@ export default function EarthPage() {
                         src="/robot-printer.png"
                         alt="robot"
                         className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(168,85,247,0.6)]"
+                        style={{ transform: 'rotate(180deg)' }}
                       />
                     </motion.div>
                   )}

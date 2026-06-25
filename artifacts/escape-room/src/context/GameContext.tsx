@@ -80,10 +80,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 
   const getPlanetStatus = (planet: PlanetId): 'locked' | 'unlocked' | 'completed' => {
     if (state.completedPlanets.includes(planet)) return 'completed';
-    const planetIdx = planetOrder.indexOf(planet);
-    const unlockedIdx = planetOrder.indexOf(state.unlockedPlanet);
-    if (planetIdx === unlockedIdx) return 'unlocked';
-    return 'locked';
+    return 'unlocked';
   };
 
   const getRemainingTime = () => {
