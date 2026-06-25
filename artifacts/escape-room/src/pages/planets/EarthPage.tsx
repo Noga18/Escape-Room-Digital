@@ -263,20 +263,16 @@ export default function EarthPage() {
                   {hasGirl && (
                     <motion.div
                       layout
-                      className={`w-8 h-8 md:w-10 md:h-10 rounded-full shadow-[0_0_15px_var(--planet-earth)] flex items-center justify-center ${
-                        success ? 'bg-green-500' : 'bg-primary'
-                      }`}
+                      className="w-12 h-12 md:w-16 md:h-16 flex items-center justify-center"
+                      style={{
+                        transform: `rotate(${girlDir * 90}deg)`,
+                        transition: 'transform 0.3s ease',
+                      }}
                     >
-                      {/* Direction arrow */}
-                      <div
-                        className="w-0 h-0"
-                        style={{
-                          borderLeft: '4px solid transparent',
-                          borderRight: '4px solid transparent',
-                          borderBottom: '6px solid white',
-                          transform: `rotate(${girlDir * 90}deg)`,
-                          transition: 'transform 0.3s ease',
-                        }}
+                      <img
+                        src="/robot-printer.png"
+                        alt="robot"
+                        className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(168,85,247,0.6)]"
                       />
                     </motion.div>
                   )}
